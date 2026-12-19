@@ -7,11 +7,13 @@
 #
 #  Renders the cinema environments as HEIC into out/Environments, with each one's anchors file.
 #  Runs on macOS only: it needs Blender (5.2 or later) in /Applications, sips, the system fonts,
-#  and uv, which fetches Pillow, numpy and resvg-py for make_textures.py.
+#  and uv, which fetches Pillow, numpy and resvg-py for make_textures.py. --cache alone also runs
+#  on Linux, with FONT_DIR set and Pillow in place of sips; see README.md.
 #
 #    environments/build.sh                    # full size, into out/Environments
 #    environments/build.sh --apple <checkout> # and copy them into a Meshtastic-Apple checkout
 #    environments/build.sh --preview          # 2048 wide, quick look in out/
+#    environments/build.sh --cache            # only fill cache/: the downloads and the textures
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -29,15 +31,17 @@ HEIC_QUALITY=88
 DESIGN_REF=1d905eefcbcfc0c79d2e9f03700f081e23b2dc5d
 
 PREVIEW=0
+CACHE_ONLY=0
 APPLE=""
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--preview) PREVIEW=1 ;;
+		--cache) CACHE_ONLY=1 ;;
 		--apple)
 			APPLE="${2:?--apple needs the path of a Meshtastic-Apple checkout}"
 			[ -d "$APPLE/$APPLE_PATH" ] || { echo "error: $APPLE/$APPLE_PATH is not there" >&2; exit 1; }
 			shift ;;
-		*) echo "usage: build.sh [--preview] [--apple <Meshtastic-Apple checkout>]" >&2; exit 1 ;;
+		*) echo "usage: build.sh [--preview] [--cache] [--apple <Meshtastic-Apple checkout>]" >&2; exit 1 ;;
 	esac
 	shift
 done
@@ -114,11 +118,22 @@ nasa_feature() {
 }
 nasa_feature cloud_combined_2048.jpg
 if [ ! -f "$HERE/cache/blue_marble_july_16384.jpg" ]; then
-	sips -Z 16384 -s formatOptions 95 "$HERE/cache/world.topo.bathy.200407.3x21600x10800.jpg" --out "$HERE/cache/blue_marble_july_16384.jpg" >/dev/null
+	if command -v sips >/dev/null 2>&1; then
+		sips -Z 16384 -s formatOptions 95 "$HERE/cache/world.topo.bathy.200407.3x21600x10800.jpg" --out "$HERE/cache/blue_marble_july_16384.jpg" >/dev/null
+	else
+		# Off macOS, Pillow makes the same cut.
+		uv run --quiet --with pillow==13.0.0 python -c 'import sys; from PIL import Image; Image.MAX_IMAGE_PIXELS = None; Image.open(sys.argv[1]).resize((16384, 8192), Image.LANCZOS).save(sys.argv[2], quality=95)' \
+			"$HERE/cache/world.topo.bathy.200407.3x21600x10800.jpg" "$HERE/cache/blue_marble_july_16384.jpg"
+	fi
 fi
 
 # Pinned so a new release can't quietly change the artwork.
 uv run --quiet --with pillow==13.0.0 --with numpy==2.5.4 --with resvg-py==0.5.0 python "$HERE/make_textures.py"
+
+# With --cache, stop here: cache/ has everything a scene reads.
+if [ "$CACHE_ONLY" = 1 ]; then
+	exit 0
+fi
 
 # Renders one environment script, <name>.py, and ships <name>.heic and <name>_anchors.json.
 environment() {

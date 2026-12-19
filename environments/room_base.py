@@ -347,11 +347,13 @@ def configure_render(options):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     preferences = bpy.context.preferences.addons["cycles"].preferences
+    # Metal, or the one device CYCLES_DEVICE names (OPTIX or CUDA on Linux).
+    kind = os.environ.get("CYCLES_DEVICE", "METAL")
     try:
-        preferences.compute_device_type = "METAL"
+        preferences.compute_device_type = kind
         preferences.get_devices()
         for device in preferences.devices:
-            device.use = True
+            device.use = kind == "METAL" or device.type == kind
         scene.cycles.device = "GPU"
     except TypeError:
         scene.cycles.device = "CPU"
