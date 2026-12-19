@@ -29,7 +29,10 @@ from ham_books import COVERS, SPINES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "cache")
-FONT_DIR = "/System/Library/Fonts/Supplemental"
+# The fonts are macOS's own. Anywhere else, set FONT_DIR to a folder holding stand-ins under the
+# same file names, San Francisco (SFNS.ttf) included; see README.md.
+FONT_DIR = os.environ.get("FONT_DIR", "/System/Library/Fonts/Supplemental")
+SYSTEM_FONT = os.path.join(FONT_DIR, "SFNS.ttf") if "FONT_DIR" in os.environ else "/System/Library/Fonts/SFNS.ttf"
 
 # Meshtastic's artwork, used as is. build.sh fetches it from the design repo into cache/brand/.
 BRAND = os.path.join(HERE, "cache", "brand")
@@ -166,8 +169,13 @@ def brand_wordmark(width):
 
 def system_font(size, weight):
     """San Francisco at a named weight, like the app's system font."""
-    face = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", size)
-    face.set_variation_by_name(weight)
+    face = ImageFont.truetype(SYSTEM_FONT, size)
+    try:
+        face.set_variation_by_name(weight)
+    except OSError:
+        # A stand-in from FONT_DIR may have one weight; San Francisco has them all.
+        if "FONT_DIR" not in os.environ:
+            raise
     return face
 
 

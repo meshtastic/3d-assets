@@ -6,6 +6,16 @@ Run `build.sh` to render them at full size, 8192 × 4096, as HEIC into `out/Envi
 
 The build runs on macOS only. It needs Blender 5.2 or later in /Applications, `sips`, the system fonts, and [uv](https://docs.astral.sh/uv/), which fetches Pillow, numpy and resvg-py for `make_textures.py`. It downloads what it doesn't draw into `cache/`: the HDRIs and NASA images listed under Sources, Meshtastic's artwork from the [design repo](https://github.com/meshtastic/design) at the commit pinned in `build.sh`, and the device models. A model built here by `models/build.sh` is used if it is in `models/out`; otherwise the published one from the web flasher.
 
+[`android-xr/`](android-xr/README.md) builds the same rooms as 3D environments for Android XR.
+
+### Building on Linux
+
+`build.sh --cache` fills `cache/` and stops: the downloads, and the textures `make_textures.py` draws. It runs on Linux as well as macOS, and it is all the Android XR build needs from here. The renders and the HEIC step stay macOS only.
+
+`make_textures.py` reads macOS's fonts by file name: `Arial.ttf`, `Arial Bold.ttf`, `Courier New Bold.ttf`, `Georgia.ttf`, `Georgia Bold.ttf` and `Georgia Italic.ttf` from /System/Library/Fonts/Supplemental, and San Francisco, `SFNS.ttf`, at its Regular, Medium, Semibold and Bold weights. On Linux, set `FONT_DIR` to a folder holding a font under each of those seven names. The Liberation fonts stand in well: Liberation Sans for Arial and San Francisco, Liberation Mono for Courier New and Liberation Serif for Georgia, each in the matching style. A stand-in for `SFNS.ttf` with one weight draws every weight the same, and any other name missing from the folder is drawn in Pillow's small built-in font, without an error, so check that all seven are there.
+
+A scene script renders with Metal unless `CYCLES_DEVICE` names another device, `OPTIX` or `CUDA`; with neither there it renders on the CPU. `sips` only cuts the Blue Marble down to 16384 wide here; without it Pillow does.
+
 ## How the scenes are built
 
 - `room_base.py` is what every environment shares, whatever the room: the seated camera at the origin, the sky and light from an HDRI, the render settings, `anchor()` and `screen_anchor()`, the anchors file, and small helpers for building the scene. `render_room(build, hdri)` starts an empty scene, calls `build()`, renders and writes the anchors. The build fails if `build()` places no screen or the HDRI isn't in `cache/`.
