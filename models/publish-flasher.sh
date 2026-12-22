@@ -46,6 +46,11 @@ fi
 mkdir -p "$DEST"
 cp "$HERE/flasher-README.md" "$DEST/README.md"
 for m in "${models[@]}"; do cp "$m" "${m%.usdz}.glb" "$DEST/"; done
+# A device whose spec is gone is no longer published.
+for m in "$DEST"/*.usdz "$DEST"/*.glb; do
+	name="$(basename "${m%.*}")"
+	[ -f "$HERE/specs/$name.toml" ] || rm "$m"
+done
 git add "$DEST"
 if git diff --cached --quiet; then
 	echo "no changes to publish"

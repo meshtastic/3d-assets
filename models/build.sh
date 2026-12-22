@@ -57,11 +57,13 @@ for name in "${names[@]}"; do
 	fi
 done
 
-# Vendor SVGs the API lists that have no spec yet.
+# Vendor SVGs of supported devices that have no spec yet. Support level 3 is legacy hardware.
 missing=$(curl -sf "$API_URL" | python3 -c "
 import json, re, sys, os
 seen = set()
 for d in json.load(sys.stdin):
+    if not d.get('activelySupported') or d.get('supportLevel', 3) == 3:
+        continue
     text = ' '.join([d.get('displayName', ''), d.get('hwModelSlug', '')] + d.get('tags', []))
     if not re.search(r'$VENDORS', text, re.I):
         continue

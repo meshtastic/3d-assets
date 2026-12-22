@@ -18,6 +18,9 @@ by `usdz2glb.py`, checked again by `glbcheck.py`, and rendered from the GLB by `
 `out/contact-sheet.html` before publishing. The build lists any vendor SVGs in
 the API that don't have a spec yet.
 
+Only supported devices get a model: `activelySupported` in the API's
+`deviceHardware`, with `supportLevel` 1 or 2. Level 3 is legacy hardware.
+
 CI builds every model on each pull request and uploads the models and contact
 sheet as an artifact. To publish, run the "Publish models to the web flasher"
 workflow from the Actions tab. It builds from `master` and opens the web-flasher
