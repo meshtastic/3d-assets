@@ -1,0 +1,510 @@
+# m5stack_cardputer: M5Stack Cardputer-Adv with the Cap LoRa-1262 on its top back, front view.
+# Size: Cardputer-Adv 84 x 54 x 19.6 mm, Cap 84 x 24 x 15.2 mm, antenna 108 x 9.3 mm
+# (https://docs.m5stack.com/en/products/sku/K152). Depths and port places from M5Stack's size
+# drawing (https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/K132-Adv-cardputer-ADV_page_01.png):
+# the top panel reaches 19.6, the body below it 15, the keys 1 more.
+
+[size]
+width_mm = 84.0
+height_mm = 54.0
+depth_mm = 15.0
+scale_by = "width"
+fit_bbox = [1.0, 533.0, 467.0, 833.0]
+appendage = "none"
+covers = "Cardputer body; the Cap stands above it, without the antenna"
+source = "https://docs.m5stack.com/en/products/sku/K152"
+confidence = "vendor"
+edge_radius_mm = 1.5
+front_edge_radius_mm = 0.6
+
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+screw  = { color = "#141414", roughness = 0.5 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+metal  = { color = "#c8c8c8", roughness = 0.35, metallic = 1.0 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+white  = { color = "#e6e2d6", roughness = 0.6 }
+fr4    = { color = "#56604a", roughness = 0.7 }
+pcb    = { color = "#1f1f20", roughness = 0.6 }
+
+[[block]]
+name = "TopPanel"
+bbox = [1, 533, 467, 652]
+h = 4.5
+radius_mm = 1.5
+side_color = "#dbdbdb"
+
+[[block]]
+name = "Key0_0"
+bbox = [16.5, 675, 37.5, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_1"
+bbox = [47.9, 675, 68.9, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_2"
+bbox = [79.3, 675, 100.3, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_3"
+bbox = [110.7, 675, 131.7, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_4"
+bbox = [142.1, 675, 163.1, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_5"
+bbox = [173.5, 675, 194.5, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_6"
+bbox = [204.9, 675, 225.9, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_7"
+bbox = [236.3, 675, 257.3, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_8"
+bbox = [267.7, 675, 288.7, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_9"
+bbox = [299.1, 675, 320.1, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_10"
+bbox = [330.5, 675, 351.5, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_11"
+bbox = [361.9, 675, 382.9, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_12"
+bbox = [393.3, 675, 414.3, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key0_13"
+bbox = [424.7, 675, 445.7, 687]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_0"
+bbox = [16.5, 717, 37.5, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_1"
+bbox = [47.9, 717, 68.9, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_2"
+bbox = [79.3, 717, 100.3, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_3"
+bbox = [110.7, 717, 131.7, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_4"
+bbox = [142.1, 717, 163.1, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_5"
+bbox = [173.5, 717, 194.5, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_6"
+bbox = [204.9, 717, 225.9, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_7"
+bbox = [236.3, 717, 257.3, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_8"
+bbox = [267.7, 717, 288.7, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_9"
+bbox = [299.1, 717, 320.1, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_10"
+bbox = [330.5, 717, 351.5, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_11"
+bbox = [361.9, 717, 382.9, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_12"
+bbox = [393.3, 717, 414.3, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key1_13"
+bbox = [424.7, 717, 445.7, 729]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_0"
+bbox = [16.5, 760, 37.5, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_1"
+bbox = [47.9, 760, 68.9, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_2"
+bbox = [79.3, 760, 100.3, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_3"
+bbox = [110.7, 760, 131.7, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_4"
+bbox = [142.1, 760, 163.1, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_5"
+bbox = [173.5, 760, 194.5, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_6"
+bbox = [204.9, 760, 225.9, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_7"
+bbox = [236.3, 760, 257.3, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_8"
+bbox = [267.7, 760, 288.7, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_9"
+bbox = [299.1, 760, 320.1, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_10"
+bbox = [330.5, 760, 351.5, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_11"
+bbox = [361.9, 760, 382.9, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_12"
+bbox = [393.3, 760, 414.3, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key2_13"
+bbox = [424.7, 760, 445.7, 772]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_0"
+bbox = [16.5, 802, 37.5, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_1"
+bbox = [47.9, 802, 68.9, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_2"
+bbox = [79.3, 802, 100.3, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_3"
+bbox = [110.7, 802, 131.7, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_4"
+bbox = [142.1, 802, 163.1, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_5"
+bbox = [173.5, 802, 194.5, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_6"
+bbox = [204.9, 802, 225.9, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_7"
+bbox = [236.3, 802, 257.3, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_8"
+bbox = [267.7, 802, 288.7, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_9"
+bbox = [299.1, 802, 320.1, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_10"
+bbox = [330.5, 802, 351.5, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_11"
+bbox = [361.9, 802, 382.9, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_12"
+bbox = [393.3, 802, 414.3, 814]
+h = 1.0
+side_color = "#2b2827"
+
+[[block]]
+name = "Key3_13"
+bbox = [424.7, 802, 445.7, 814]
+h = 1.0
+side_color = "#2b2827"
+
+# The Cap: it sits behind the top edge and shows 10 mm above it.
+[[thin]]
+bbox = [20.0, 478.0, 448.0, 545.0]
+depth_mm = 12.0
+z_mm = -3.0
+edge_radius_mm = 1.5
+
+# The Cap's antenna, at its real 108 mm.
+[[antenna]]
+name = "Antenna"
+start = [385.0, 478.0]
+end = [385.0, -121.0]
+radius_mm = 4.65
+material = "port"
+
+# Right side: USB-C and speaker holes. Left side: Grove socket and switch.
+[[solid]]
+name = "USBC"
+material = "port"
+center_mm = [42.00, 44.00, 2.00]
+size_mm = [0.30, 8.90, 3.20]
+radius_mm = 1.5
+
+[[solid]]
+name = "Speaker00"
+material = "port"
+center_mm = [42.00, 37.00, 0.50]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker01"
+material = "port"
+center_mm = [42.00, 35.20, 0.50]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker02"
+material = "port"
+center_mm = [42.00, 33.40, 0.50]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker10"
+material = "port"
+center_mm = [42.00, 37.00, 2.30]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker11"
+material = "port"
+center_mm = [42.00, 35.20, 2.30]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker12"
+material = "port"
+center_mm = [42.00, 33.40, 2.30]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker20"
+material = "port"
+center_mm = [42.00, 37.00, 4.10]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker21"
+material = "port"
+center_mm = [42.00, 35.20, 4.10]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Speaker22"
+material = "port"
+center_mm = [42.00, 33.40, 4.10]
+size_mm = [0.30, 1.00, 1.00]
+radius_mm = 0.5
+
+[[solid]]
+name = "Grove"
+material = "white"
+center_mm = [-42.00, 45.00, 2.00]
+size_mm = [0.30, 10.00, 5.00]
+radius_mm = 0.3
+
+[[solid]]
+name = "Switch"
+material = "button"
+center_mm = [-42.30, 35.00, 2.00]
+size_mm = [1.00, 4.00, 2.00]
+radius_mm = 0.4
+
+# Back: the two M2 screws and the two brick holes, mirrored from M5's back view.
+[[solid]]
+name = "BackScrew0"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [12.50, 36.00, -7.55]
+size_mm = [3.50, 3.50, 0.30]
+
+[[solid]]
+name = "BackScrew1"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-29.00, 36.00, -7.55]
+size_mm = [3.50, 3.50, 0.30]
+
+[[solid]]
+name = "BackHole0"
+material = "port"
+shape = "cylinder"
+axis = "z"
+center_mm = [28.00, 8.00, -7.55]
+size_mm = [4.80, 4.80, 0.20]
+
+[[solid]]
+name = "BackHole1"
+material = "port"
+shape = "cylinder"
+axis = "z"
+center_mm = [-28.00, 8.00, -7.55]
+size_mm = [4.80, 4.80, 0.20]
+
+# The display's visible area, for the radio's live screen.
+# Panel: 1.14 inch ST7789V2 (M5Stack), firmware variants/esp32s3/m5stack_cardputer_adv.
+[screen]
+bbox = [120, 555, 252, 628]
+panel = "tft"

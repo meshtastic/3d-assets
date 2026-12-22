@@ -1,11 +1,11 @@
 # heltec-v3: Heltec WiFi LoRa 32 V3, the bare board seen from the display side.
-# Size from the datasheet's mechanical drawing (read from a scanned image): https://resource.heltec.cn/download/WiFi_LoRa_32_V3/HTIT-WB32LA_V3(Rev1.1).pdf
-# The display stands 5 mm off the board there; the board is 1.6 mm thick, measured off the same drawing. The published
-# 10.2 mm takes in parts on the back; the other parts are built flat on the board.
+# Outline and display height (5 mm off a 1.6 mm board) from the datasheet drawing: https://resource.heltec.cn/download/WiFi_LoRa_32_V3/HTIT-WB32LA_V3(Rev1.1).pdf
+# Front heights (USB-C 3.25, buttons 2.0, u.fl 1.26) and the whole back are measured from Heltec's V3.7 CAD:
+# https://resource.heltec.cn/download/WiFi_LoRa_32_V3/3D/HTIT-WB32LAF_V3.7(3).step (its board is 1.1 thick; the drawing's 1.6 is kept). Parts are boxes.
 [size]
 width_mm = 50.2
 height_mm = 25.5
-depth_mm = 6.6
+depth_mm = 10.2
 board_mm = 1.6
 # The published size is the board, without the USB-C standing past its edge. The drawing's board is 5% long for its
 # height; its pin holes come out 2.54 mm apart, within 1.5%, when the height is matched.
@@ -19,6 +19,92 @@ confidence = "vendor"
 name = "Display"
 bbox = [868.04, 794.98, 1498.24, 1133.48]
 h = 5.0
+
+[[block]]
+name = "USBC"
+bbox = [415.0, 898.0, 606.0, 1112.0]
+h = 3.25
+material = "metal"
+
+[[block]]
+name = "ButtonPRG"
+bbox = [458.0, 775.0, 588.0, 840.0]
+h = 2.0
+material = "metal"
+
+[[block]]
+name = "ButtonRST"
+bbox = [458.0, 1157.0, 588.0, 1222.0]
+h = 2.0
+material = "metal"
+
+[[block]]
+name = "UFL"
+bbox = [1601.0, 975.0, 1670.0, 1044.0]
+h = 1.26
+material = "brass"
+radius_mm = 1.4
+
+[[solid]]
+name = "Chip1"
+material = "chip"
+center_mm = [-4.02, 5.28, -1.35]
+size_mm = [2.85, 2.90, 1.10]
+
+[[solid]]
+name = "Chip2"
+material = "chip"
+center_mm = [-13.21, 5.01, -1.35]
+size_mm = [2.85, 2.90, 1.10]
+
+[[solid]]
+name = "Chip3"
+material = "chip"
+center_mm = [-17.13, 19.47, -1.35]
+size_mm = [2.95, 2.80, 1.10]
+
+[[solid]]
+name = "Connector4"
+material = "jst"
+center_mm = [-21.35, 12.70, -2.50]
+size_mm = [4.14, 4.57, 3.40]
+radius_mm = 0.3
+
+[[solid]]
+name = "Mouth4"
+material = "chip"
+center_mm = [-23.44, 12.70, -2.50]
+size_mm = [0.1, 2.97, 1.87]
+
+[[solid]]
+name = "Chip5"
+material = "chip"
+center_mm = [-22.22, 5.33, -1.40]
+size_mm = [2.85, 2.90, 1.20]
+
+[[solid]]
+name = "Chip6"
+material = "chip"
+center_mm = [-22.22, 20.07, -1.40]
+size_mm = [2.85, 2.90, 1.20]
+
+[[solid]]
+name = "Chip7"
+material = "chip"
+center_mm = [-14.42, 12.70, -1.27]
+size_mm = [5.11, 5.02, 0.93]
+
+[[solid]]
+name = "Chip8"
+material = "chip"
+center_mm = [-1.96, 12.71, -1.20]
+size_mm = [7.13, 7.00, 0.80]
+
+[materials]
+metal = { color = "#b9bcc0", roughness = 0.35, metallic = 1.0 }
+jst = { color = "#e6e1d0", roughness = 0.6 }
+chip = { color = "#1b1b1d", roughness = 0.6 }
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
 
 # The display's visible area, for the radio's live screen.
 [screen]

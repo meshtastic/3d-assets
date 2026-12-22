@@ -16,7 +16,7 @@ OUT="$HERE/out"
 CACHE="$OUT/svg"
 IMAGE_BASE_URL="https://flasher.meshtastic.org/img/devices"
 API_URL="https://api.meshtastic.org/resource/deviceHardware"
-VENDORS='seeed|rak|elecrow|thinknode|crowpanel|sensecap|xiao|wio|muzi|heltec|lilygo'
+VENDORS='seeed|rak|elecrow|thinknode|crowpanel|sensecap|xiao|wio|muzi|heltec|lilygo|m5stack|raspberry|uniteng|b&q|nomadstar'
 
 names=("$@")
 
@@ -48,6 +48,7 @@ for name in "${names[@]}"; do
 	if uv run -q --locked "$HERE/svg2usdz.py" "$spec" "$svg" "$OUT/$name.usdz" --source-url "$url" 2>&1 | tee "$log" \
 		&& uv run -q --locked "$HERE/usdcheck.py" "$OUT/$name.usdz" >>"$log" 2>&1 \
 		&& uv run -q --locked "$HERE/usdz2glb.py" "$OUT/$name.usdz" --out "$OUT" >>"$log" 2>&1 \
+		&& uv run -q --locked "$HERE/glbcheck.py" "$spec" "$OUT/$name.glb" >>"$log" 2>&1 \
 		&& uv run -q --locked "$HERE/render.py" "$OUT/$name.glb" "$OUT/$name.png" 600 >>"$log" 2>&1; then
 		built+=("$name")
 	else

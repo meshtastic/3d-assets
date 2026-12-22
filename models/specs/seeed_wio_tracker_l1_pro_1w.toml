@@ -1,12 +1,13 @@
-# seeed_wio_tracker_l1_pro_1w: the Wio Tracker L1 Pro 1W (hw model 144; the same L1 board family
-# with a 1 W PA, per meshtastic/firmware variants/nrf52840/seeed_wio_tracker_L1_Pro_1W). Seeed has
-# no product page or CAD for it yet. The flasher's illustration is the L1 Pro drawing shape for
-# shape, recolored violet with a "1W" badge, so this assumes the L1 Pro case and copies
-# wio_tracker_l1_case.toml: size, back and sides measured from Seeed's L1 Pro enclosure CAD, used
+# seeed_wio_tracker_l1_pro_1w: the Wio Tracker L1 Pro 1W (hw model 144). Seeed publishes no case
+# dimensions or CAD for it. Its photos show the L1 Pro's layout (screws, buttons, USB-C and buzzer
+# grille) in a smoky black case with orange caps, so size, back and sides are copied from
+# wio_tracker_l1_case.toml, measured from Seeed's L1 Pro enclosure CAD. Colors and the 170 x 9.5 mm
+# whip are from Seeed's datasheet: https://files.seeedstudio.com/Bazaar/product_pdf/100069265.pdf
+# The CAD is used
 # for measurement only:
 # https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip
 # (sha256 b011f41e4ef11eba9cac168916814d0332137adf5b3a873fe31c649dc58932c4).
-# That it shares the case is not confirmed. Model frame: x from the center line as seen from the
+# That it shares the case is read from photos only. Model frame: x from the center line as seen from the
 # front, y up from the bottom, z out of the front with 0 the middle of the body.
 
 [size]
@@ -16,22 +17,27 @@ depth_mm = 23.0
 scale_by = "width"
 # The case outline; the antenna above it and the side bezel left of it are built separately.
 fit_bbox = [561.14, 519.33, 864.86, 925.0]
-covers = "case: 54 x 72 x 23 mm body plus the 2.5 mm back pad, with the antenna folded as drawn"
+covers = "case: 54 x 72 x 23 mm body plus the 2.5 mm back pad; the 170 mm whip stands upright"
 # The back edge is a 4-5 mm chamfer down to the pad; the front edge a 1.5 mm round.
 edge_radius_mm = 4.0
 front_edge_radius_mm = 1.5
 source = "https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip"
-confidence = "estimated"  # the L1 Pro case CAD, assuming the 1W uses it
+confidence = "estimated"  # the L1 Pro case CAD; the 1W case matches it in Seeed's photos
 
 [materials]
-# The drawing's violet case and yellow caps are kept; the case color isn't confirmed either.
+# The drawing is violet with yellow caps; Seeed's photos show smoky black and orange.
 rubber   = { color = "#353535", roughness = 0.80 }
 brass    = { color = "#e0b77b", roughness = 0.30, metallic = 1.0 }
-cap      = { color = "#dfeb6f", roughness = 0.6 }
+cap      = { color = "#f28c1c", roughness = 0.6 }
 port     = { color = "#1d1d1f", roughness = 0.6 }
 hole     = { color = "#0e0e10", roughness = 0.9 }
-groove   = { color = "#6f4d8a", roughness = 0.8 }
-case     = { color = "#8b61ab", roughness = 0.6 }
+groove   = { color = "#1c1c1e", roughness = 0.8 }
+case     = { color = "#343436", roughness = 0.6 }
+c_8b61ab = { color = "#343436", roughness = 0.6 }
+c_a071c4 = { color = "#424245", roughness = 0.6 }
+c_ac7bd1 = { color = "#4a4a4d", roughness = 0.6 }
+c_dfeb6f = { color = "#f28c1c", roughness = 0.6 }
+c_c1cc52 = { color = "#c96f12", roughness = 0.6 }
 
 # The side caps are built by measurement below, so the drawing's slivers of them are left out.
 [[part]]
@@ -39,9 +45,9 @@ class = "cls-3"
 role = "skip"
 
 # Round "1W" variant badge on the top-left corner: a drawing mark, not part of the device. The
-# size-limited white circle rule keeps the white logo stroke.
+# size-limited white circle rule keeps the white logo stroke. #353535 is the drawn folded antenna.
 [[part]]
-fill = ["#66e792", "#202938"]
+fill = ["#66e792", "#202938", "#353535"]
 role = "skip"
 
 [[part]]
@@ -50,14 +56,6 @@ shape = "circle"
 min_width_mm = 10.5
 max_width_mm = 11.5
 role = "skip"
-
-# Rubber whip, folded out at the hinge.
-[[antenna]]
-name = "AntennaWhip"
-start = [816.5, 412.4]
-end = [435, 38]
-dome = true
-material = "rubber"
 
 # SMA connector on the case top (CAD: x 15.0, centered in depth, in a 12.6 mm collar): base and
 # brass ring (fixed radius; the probe misses them), then nut and ferrule.
@@ -76,18 +74,22 @@ radius_mm = 5.0
 dome = false
 material = "brass"
 
+# The whip: 170 mm long and 9.5 mm across (datasheet), upright on the connector as in Seeed's
+# photos, 243 mm tall with the case (https://openelab.io/products/seeed-studio-wio-tracker-l1-pro-1w-meshtastic).
+# It replaces the drawing's folded one. The 40 mm boot and 4.4 mm shaft are estimated.
 [[antenna]]
-name = "AntennaConnector"
-start = [799.2, 531.6]
-end = [799.2, 419]
+name = "AntennaBoot"
+start = [799.2, 532]
+end = [799.2, 306.6]
+radius_mm = 4.75
 dome = false
+material = "rubber"
 
-# Hinge knuckle between connector and whip, as a rounded cap.
 [[antenna]]
-name = "AntennaHinge"
-start = [799.2, 419]
-end = [799.2, 396]
-radius_mm = 4.6
+name = "AntennaWhip"
+start = [799.2, 311]
+end = [799.2, -442.4]
+radius_mm = 2.2
 dome = true
 material = "rubber"
 

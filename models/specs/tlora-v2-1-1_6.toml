@@ -1,0 +1,156 @@
+# tlora-v2-1-1_6: LILYGO T3 V2.1 (TTGO LoRa32) 1.6, front view (board, OLED, stock antenna).
+# Sizes and heights from LILYGO's STEP, used for measurement only: T3-V2.1-1.6-PCB.stp in
+# dimensions/T3-V2.1-1.6.7z, https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/tree/master/dimensions
+# Model frame: x = -CAD y, y = 13.56 - CAD x, z = 0.5 - CAD z (the OLED faces CAD -z).
+[size]
+width_mm = 64.46
+height_mm = 27.1
+depth_mm = 14.6
+board_mm = 1.0
+fit_bbox = [577.4, 979.3, 1406.8, 1322.7]
+appendage = "none"
+covers = "board with OLED and SMA connector; the antenna stands above it"
+source = "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/dimensions/T3-V2.1-1.6.7z"
+confidence = "cad"
+
+[materials]
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+metal = { color = "#b8b8bc", roughness = 0.35, metallic = 1.0 }
+pcb = { color = "#1f2a3a", roughness = 0.6 }
+plastic = { color = "#1c1c1c", roughness = 0.6 }
+white = { color = "#e8e4d8", roughness = 0.5 }
+
+# The stock antenna, round. The SMA is on the back, its axis 6.5 mm behind the board (CAD).
+[[antenna]]
+name = "Antenna"
+start = [1228.0, 978.0]
+end = [1228.0, 328.3]
+z_mm = -7.0
+
+[[solid]]
+name = "SMABarrel"
+material = "brass"
+shape = "cylinder"
+axis = "y"
+center_mm = [18.0, 25.6, -7.0]
+size_mm = [5.4, 5.6, 5.4]
+
+[[solid]]
+name = "SMAPost"
+material = "brass"
+center_mm = [17.9, 22.1, -5.25]
+size_mm = [5.8, 5.8, 9.5]
+radius_mm = 1.0
+
+# Front: the OLED module on its two spacers, the glass, the TF card slot and micro USB.
+[[solid]]
+name = "OledSpacerLeft"
+material = "plastic"
+center_mm = [-19.8, 13.4, 1.15]
+size_mm = [3.45, 18.8, 1.3]
+
+[[solid]]
+name = "OledSpacerRight"
+material = "plastic"
+center_mm = [9.5, 13.4, 1.15]
+size_mm = [3.45, 18.8, 1.3]
+
+[[solid]]
+name = "OledBoard"
+material = "pcb"
+center_mm = [-5.45, 13.4, 2.4]
+size_mm = [33.4, 18.8, 1.2]
+
+[[block]]
+name = "Display"
+bbox = [759.2, 1040.7, 1076.4, 1255.7]
+base_mm = 2.5
+h = 3.6
+side_color = "#1d1e1e"
+
+[[block]]
+name = "TFSlot"
+bbox = [1330.8, 1002.6, 1401.7, 1149.5]
+h = 2.7
+
+[[block]]
+name = "USB"
+bbox = [1349.9, 1190.8, 1422.6, 1282.1]
+h = 2.7
+
+# Back (CAD): the bent metal antenna, the radio module under its shield, battery connector,
+# power switch and button.
+[[solid]]
+name = "MetalAntenna"
+material = "metal"
+center_mm = [-29.2, 12.9, -4.9]
+size_mm = [5.8, 14.3, 0.5]
+
+[[solid]]
+name = "MetalAntennaLegLow"
+material = "metal"
+center_mm = [-29.2, 6.0, -2.7]
+size_mm = [5.8, 0.5, 4.4]
+
+[[solid]]
+name = "MetalAntennaLegHigh"
+material = "metal"
+center_mm = [-29.2, 19.8, -2.7]
+size_mm = [5.8, 0.5, 4.4]
+
+[[solid]]
+name = "RadioBoard"
+material = "pcb"
+center_mm = [-2.87, 12.16, -1.0]
+size_mm = [16.0, 16.1, 1.0]
+
+[[solid]]
+name = "RadioShield"
+material = "metal"
+center_mm = [-2.87, 12.16, -2.25]
+size_mm = [13.0, 15.0, 1.5]
+radius_mm = 0.5
+
+[[solid]]
+name = "Chip"
+material = "plastic"
+center_mm = [-17.9, 13.1, -0.9]
+size_mm = [7.0, 7.0, 0.8]
+
+[[solid]]
+name = "UFL"
+material = "brass"
+center_mm = [14.8, 7.2, -1.0]
+size_mm = [3.8, 3.8, 1.0]
+radius_mm = 1.9
+
+[[solid]]
+name = "Battery"
+material = "white"
+center_mm = [25.5, 12.75, -2.55]
+size_mm = [4.8, 8.3, 4.1]
+
+[[solid]]
+name = "Switch"
+material = "metal"
+center_mm = [21.8, 1.55, -2.45]
+size_mm = [8.4, 3.5, 3.9]
+
+[[solid]]
+name = "SwitchKnob"
+material = "plastic"
+center_mm = [23.0, -1.1, -2.45]
+size_mm = [1.5, 2.0, 1.5]
+
+[[solid]]
+name = "SideButton"
+material = "metal"
+center_mm = [10.3, 1.65, -1.5]
+size_mm = [4.6, 2.3, 2.0]
+
+# The 0.96 in OLED's visible area (CAD).
+[screen]
+bbox = [773.0, 1054.0, 1063.0, 1206.0]
+# Panel: an I2C OLED (SSD1306 or SH1106), auto-detected by firmware (variants/esp32/tlora_v2_1_16 names none).
+# Pixel color isn't published.
+panel = "oled"

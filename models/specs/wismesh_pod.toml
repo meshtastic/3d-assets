@@ -1,0 +1,33 @@
+# wismesh_pod: RAK WisMesh Pod (RAK10708) in its silicone case, front view, as the flasher draws it.
+# Size with the case: https://docs.rakwireless.com/product-categories/meshtastic/wismesh-pod/datasheet/
+# USB-C and button positions from the datasheet's enclosure drawing:
+# https://images.docs.rakwireless.com/meshtastic/wismesh-pod/wismesh-pod-enclosure.png
+# The edge rounding is an estimate from its side view. No display.
+[size]
+width_mm = 45.2
+height_mm = 113.8
+depth_mm = 19.3
+scale_by = "width"
+covers = "silicone case"
+source = "https://docs.rakwireless.com/product-categories/meshtastic/wismesh-pod/datasheet/"
+confidence = "vendor"
+edge_radius_mm = 7.0
+front_edge_radius_mm = 5.0
+
+[materials]
+# The lanyard hole, drawn white.
+c_ffffff = { color = "#0e0e0f", roughness = 0.8 }
+port     = { color = "#141416", roughness = 0.6 }
+
+# The side button, 11.5 x 4 mm in the enclosure drawing.
+[[thin]]
+bbox = [669.4, 268.9, 678.5, 351.0]
+depth_mm = 4.0
+edge_radius_mm = 0.6
+
+[[solid]]
+name = "USBC"
+material = "port"
+center_mm = [0, -0.05, 0]
+size_mm = [9.0, 0.4, 3.3]
+radius_mm = 1.6

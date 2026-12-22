@@ -14,6 +14,27 @@ front_edge_radius_mm = 2.0
 appendage = "outside"
 appendage_depth_mm = 3.0
 
+[materials]
+button = { color = "#a9a9ab", roughness = 0.3, metallic = 1.0 }
+
+# The crown and side button, round and proud over the drawn shapes. Positions from the drawing; their
+# depth is an estimate from LILYGO's photos (https://lilygo.cc/products/t-watch-s3). LILYGO shows no
+# straight-on back of this model, so the back is left plain.
+[[solid]]
+name = "CrownButton"
+shape = "cylinder"
+axis = "x"
+material = "button"
+center_mm = [20.95, 34.9, 0]
+size_mm = [2.1, 4.7, 4.7]
+
+[[solid]]
+name = "SideButton"
+material = "button"
+center_mm = [20.5, 23.1, 0]
+size_mm = [1.0, 11.4, 4.0]
+radius_mm = 2.0
+
 # The display's visible area, for the radio's live screen.
 [screen]
 bbox = [817.71, 721.76, 1196.74, 1110.36]

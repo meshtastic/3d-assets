@@ -99,3 +99,6 @@ emissive = 0.2
 [face]
 bbox = [638, 705, 1210, 1197]
 shown = ["EyePillL", "EyePillR", "BrowL", "BrowR", "MouthLine"]
+
+[check]
+floating = ["PuffFace_2c2d3c", "Puff_c_ffffff"]  # the gloves have no arms

@@ -1,0 +1,216 @@
+# nano-g2-ultra: B&Q Nano G2 Ultra, front view. A stack of PCB plates with the battery box on the lower back.
+# Size 10 x 5.8 x 2.5 cm: https://wiki.uniteng.com/en/meshtastic/nano-g2-ultra
+# The 25 mm is split from the wiki's photos (estimates): 2 mm screw heads, 10 mm main stack, 9 mm
+# battery box (about 58 x 61 mm, from the parts photo) and 4 mm cap nuts. Antennas are inside.
+
+[size]
+width_mm = 58.0
+height_mm = 99.4
+depth_mm = 10.0
+scale_by = "width"
+covers = "main stack; screws, battery box and nuts make 25"
+source = "https://wiki.uniteng.com/en/meshtastic/nano-g2-ultra"
+confidence = "estimated from photos"
+edge_radius_mm = 0.4
+front_edge_radius_mm = 0.4
+
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+screw  = { color = "#141414", roughness = 0.5 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+metal  = { color = "#c8c8c8", roughness = 0.35, metallic = 1.0 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+white  = { color = "#e6e2d6", roughness = 0.6 }
+fr4    = { color = "#56604a", roughness = 0.7 }
+pcb    = { color = "#1f1f20", roughness = 0.6 }
+
+[[block]]
+name = "Screw0"
+bbox = [354, 253, 376, 275]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw1"
+bbox = [568, 253, 590, 275]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw2"
+bbox = [350, 432, 372, 454]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw3"
+bbox = [568, 430, 590, 452]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw4"
+bbox = [354, 656, 376, 678]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw5"
+bbox = [568, 656, 590, 678]
+h = 2.0
+radius_mm = 2.4
+
+[[solid]]
+name = "BatteryBox"
+material = "pcb"
+center_mm = [0.00, 30.50, -9.50]
+size_mm = [58.00, 61.00, 9.00]
+radius_mm = 6.0
+
+[[solid]]
+name = "BatteryLayer0"
+material = "fr4"
+center_mm = [0.00, 30.50, -6.60]
+size_mm = [58.10, 61.10, 0.80]
+radius_mm = 6.0
+
+[[solid]]
+name = "BatteryLayer1"
+material = "fr4"
+center_mm = [0.00, 30.50, -10.00]
+size_mm = [58.10, 61.10, 0.80]
+radius_mm = 6.0
+
+[[solid]]
+name = "BatteryLayer2"
+material = "fr4"
+center_mm = [0.00, 30.50, -12.40]
+size_mm = [58.10, 61.10, 0.80]
+radius_mm = 6.0
+
+[[solid]]
+name = "MainLayer0"
+material = "fr4"
+center_mm = [0.00, 49.70, -2.60]
+size_mm = [58.10, 99.50, 1.20]
+radius_mm = 6.0
+
+[[solid]]
+name = "MainLayer1"
+material = "fr4"
+center_mm = [0.00, 49.70, 1.60]
+size_mm = [58.10, 99.50, 1.20]
+radius_mm = 6.0
+
+[[solid]]
+name = "Nut0"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-23.70, 94.42, -7.00]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Nut1"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [23.53, 94.42, -7.00]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Nut2"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-23.70, 54.91, -16.00]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Nut3"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [23.53, 55.35, -16.00]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Nut4"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-23.70, 5.47, -16.00]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Nut5"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [23.53, 5.47, -16.00]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Reset"
+material = "port"
+shape = "cylinder"
+axis = "z"
+center_mm = [15.00, 14.00, -14.05]
+size_mm = [1.20, 1.20, 0.20]
+
+# Right side, beside the icons: program, message and user buttons, GPS switch and power.
+[[solid]]
+name = "ButtonProgram"
+material = "button"
+center_mm = [29.30, 46.74, 0.00]
+size_mm = [0.80, 4.50, 2.00]
+radius_mm = 0.6
+
+[[solid]]
+name = "ButtonMessage"
+material = "button"
+center_mm = [29.30, 37.48, 0.00]
+size_mm = [0.80, 4.50, 2.00]
+radius_mm = 0.6
+
+[[solid]]
+name = "SwitchGPS"
+material = "button"
+center_mm = [29.30, 29.97, 0.00]
+size_mm = [0.80, 4.50, 2.00]
+radius_mm = 0.6
+
+[[solid]]
+name = "ButtonUser"
+material = "button"
+center_mm = [29.30, 22.03, 0.00]
+size_mm = [0.80, 4.50, 2.00]
+radius_mm = 0.6
+
+[[solid]]
+name = "SwitchPower"
+material = "button"
+center_mm = [29.30, 14.08, 0.00]
+size_mm = [0.80, 4.50, 2.00]
+radius_mm = 0.6
+
+# USB-C in the bottom edge; its place across is read off the wiki's photos (estimate).
+[[solid]]
+name = "USBCShell"
+material = "metal"
+center_mm = [-5.00, -0.05, 0.00]
+size_mm = [9.00, 0.20, 3.30]
+radius_mm = 1.6
+
+[[solid]]
+name = "USBC"
+material = "port"
+center_mm = [-5.00, -0.20, 0.00]
+size_mm = [8.20, 0.20, 2.50]
+radius_mm = 1.2
+
+# The display's visible area, for the radio's live screen.
+# Panel: firmware variants/nrf52840/nano-g2-ultra (USE_SH1107_128_64). Pixel color isn't published.
+[screen]
+bbox = [411, 515, 540, 576]
+panel = "oled"

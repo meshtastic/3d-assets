@@ -817,8 +817,10 @@ def build(spec, svg_path):
             if idx == len(runs) - 1 and tip_r is not None:
                 r_end = tip_r
                 t_end = pts[-1][0]
-                pts = [(t, r) for t, r in pts if t <= t_end - r_end] or pts[:1]
-                pts += [(t_end - r_end + r_end * math.sin(a), r_end * math.cos(a)) for a in np.linspace(0, math.pi / 2, 10)]
+                # On a stub shorter than its radius the dome is flattened to fit.
+                tall = min(r_end, t_end - pts[0][0])
+                pts = [(t, r) for t, r in pts if t <= t_end - tall] or pts[:1]
+                pts += [(t_end - tall + tall * math.sin(a), r_end * math.cos(a)) for a in np.linspace(0, math.pi / 2, 10)]
             pts = list(LineString(pts).simplify(0.02).coords)
             line = [(0.0, pts[0][0])] + [(r, t) for t, r in pts] + [(0.0, pts[-1][0])]
             m = trimesh.creation.revolve(np.array(line), sections=int(an.get("sections", 40)))

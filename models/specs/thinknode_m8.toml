@@ -1,0 +1,78 @@
+# thinknode_m8: Elecrow ThinkNode M8 watch head, front view. The strap stubs are built thin.
+# Size from Elecrow's dimension picture (47 mm wide over the crown, 60.5 mm over the lugs, 19.5 mm deep)
+# and 15.5 mm head depth from https://www.elecrow.com/wiki/ThinkNode_M8_Meshtastic_Wearable_Watch_with_1.54inch_E-Ink_Display.html
+# Picture: https://www.elecrow.com/media/wysiwyg/products/2026/LMM15708D/Size_of_ThinkNode_M8_E-paper_watch_for_Meshtastic_1.jpg
+# Button positions are scaled from it. Lug, strap and back plate depths are estimates from its side view.
+[size]
+width_mm = 47.0
+height_mm = 60.5
+depth_mm = 15.5
+scale_by = "width"
+fit_bbox = [289.7, 225.6, 710.7, 769.0]  # the head with its lugs
+appendage = "none"
+covers = "watch head with lugs and crown, without the strap; 19.5 mm deep with the back plate"
+source = "https://www.elecrow.com/media/wysiwyg/products/2026/LMM15708D/Size_of_ThinkNode_M8_E-paper_watch_for_Meshtastic_1.jpg"
+confidence = "vendor"
+edge_radius_mm = 2.5
+front_edge_radius_mm = 1.5
+
+# Lugs and strap stubs, set back from the face.
+[[thin]]
+bbox = [289.7, 186.0, 710.7, 262.0]
+depth_mm = 5.0
+z_mm = -3.0
+edge_radius_mm = 1.5
+
+[[thin]]
+bbox = [289.7, 733.0, 710.7, 802.0]
+depth_mm = 5.0
+z_mm = -3.0
+edge_radius_mm = 1.5
+
+# The rotary crown.
+[[thin]]
+bbox = [687.5, 364.0, 711.0, 446.0]
+depth_mm = 2.0
+
+[screen]
+bbox = [360.5, 344.0, 614.3, 597.9]
+# Panel: firmware variants/nrf52840/ELECROW-ThinkNode-M8 (USE_EINK, with a dimmable frontlight).
+# The frontlight color isn't published; white is an estimate.
+panel = "eink"
+light = "#ffffff"
+
+[materials]
+back   = { color = "#1b1b1d", roughness = 0.85 }
+button = { color = "#141416", roughness = 0.5 }
+port   = { color = "#050505", roughness = 0.6 }
+
+# Right side: the function button and the reset pinhole above it.
+[[solid]]
+name = "FunctionButton"
+material = "button"
+center_mm = [20.7, 20.0, 0]
+size_mm = [1.4, 12.0, 5.0]
+radius_mm = 2.4
+
+[[solid]]
+name = "ResetButton"
+material = "port"
+center_mm = [20.9, 31.5, 0]
+size_mm = [0.4, 1.4, 1.4]
+radius_mm = 0.7
+
+[[solid]]
+name = "Crown"
+material = "button"
+shape = "cylinder"
+axis = "x"
+center_mm = [22.2, 40.6, 0]
+size_mm = [2.6, 8.6, 8.6]
+
+# The padded back plate.
+[[solid]]
+name = "BackPlate"
+material = "back"
+center_mm = [0, 30.25, -9.6]
+size_mm = [32.0, 36.0, 4.0]
+radius_mm = 9.0

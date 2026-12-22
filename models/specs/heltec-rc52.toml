@@ -1,0 +1,77 @@
+# heltec-rc52: Heltec RadioCore RC52 (nRF52840) module in its case, front view (lid side), USB-C at the bottom.
+# Size, USB-C, screw holes, pin sockets and board connector from the datasheet's outline drawing:
+# https://resource.heltec.cn/download/RadioCore/RC52/datasheet/RC52-62_Datasheet_1.0.0.pdf
+# The lid corner rounding is an estimate from the drawing's side view. The module has no display.
+[size]
+width_mm = 23.82
+height_mm = 40.10
+depth_mm = 12.54
+scale_by = "width"
+covers = "case, no antenna"
+source = "https://resource.heltec.cn/download/RadioCore/RC52/datasheet/RC52-62_Datasheet_1.0.0.pdf"
+confidence = "vendor"
+body_color = "#d9dcdf"  # the white lower shell, by eye from the datasheet's cover
+edge_radius_mm = 0.6
+front_edge_radius_mm = 1.5
+
+[materials]
+port  = { color = "#1d1d1f", roughness = 0.6 }
+screw = { color = "#8a8d90", roughness = 0.4, metallic = 1.0 }
+black = { color = "#1a1a1b", roughness = 0.6 }
+
+# 9 x 3.4 mm, its lower edge 1.8 mm above the back face.
+[[solid]]
+name = "USBC"
+material = "port"
+center_mm = [0, -0.05, -2.8]
+size_mm = [9.0, 0.3, 3.4]
+radius_mm = 1.6
+
+[[solid]]
+name = "Screw_-8.345_3.15"
+material = "screw"
+center_mm = [-8.345, 3.15, -6.3]
+size_mm = [2.4, 2.4, 0.15]
+radius_mm = 1.2
+
+[[solid]]
+name = "Screw_-8.345_35.18"
+material = "screw"
+center_mm = [-8.345, 35.18, -6.3]
+size_mm = [2.4, 2.4, 0.15]
+radius_mm = 1.2
+
+[[solid]]
+name = "Screw_8.345_3.15"
+material = "screw"
+center_mm = [8.345, 3.15, -6.3]
+size_mm = [2.4, 2.4, 0.15]
+radius_mm = 1.2
+
+[[solid]]
+name = "Screw_8.345_35.18"
+material = "screw"
+center_mm = [8.345, 35.18, -6.3]
+size_mm = [2.4, 2.4, 0.15]
+radius_mm = 1.2
+
+# A row of ten 2.54 mm sockets.
+[[solid]]
+name = "Header_-10.06"
+material = "black"
+center_mm = [-10.06, 17.43, -6.35]
+size_mm = [2.3, 25.4, 0.2]
+
+# A row of ten 2.54 mm sockets.
+[[solid]]
+name = "Header_10.06"
+material = "black"
+center_mm = [10.06, 17.43, -6.35]
+size_mm = [2.3, 25.4, 0.2]
+
+[[solid]]
+name = "BoardConnector"
+material = "black"
+center_mm = [0, 26.3, -6.4]
+size_mm = [3.1, 10.8, 0.3]
+radius_mm = 0.8

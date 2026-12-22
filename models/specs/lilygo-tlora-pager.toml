@@ -1,32 +1,47 @@
 # lilygo-tlora-pager: LILYGO T-LoRa Pager, front view.
-# Size: https://lilygo.cc/products/t-lora-pager
-# LILYGO gives 106 x 89 x 23. 106 matches the drawing's height with the antennas up at 89 wide, so the
-# case height (63.5) is read from the drawing at that width.
+# Size: https://lilygo.cc/products/t-lora-pager gives 106 x 89 x 23, with the antennas. The case is
+# 89.4 x 64.2 x 19.2 in LILYGO's printable case STLs, used for measurement only:
+# https://github.com/Xinyuan-LilyGO/LilyGoLib/tree/master/case/t-lora-pager
+# The back, and the flat antennas hinged on it, are scaled from LILYGO's straight-on photo:
+# https://lilygo.cc/cdn/shop/files/LILYGO-T-LORA-PAGER_6.jpg
+# Model frame: x from the center line as seen from the front, y up from the bottom, z out of the
+# front with 0 the middle of the case.
 [size]
-width_mm = 89
-height_mm = 63.5
-depth_mm = 23
+width_mm = 89.4
+height_mm = 64.2
+depth_mm = 19.2
 scale_by = "width"
-fit_bbox = [1.0, 268.8, 586.4, 686.5]
-covers = "case; the two antennas above it are built round"
-source = "https://lilygo.cc/products/t-lora-pager"
-confidence = "estimated"
+# The case outline alone; the lanyard drawn past its corner is left out below.
+fit_bbox = [1.0, 245.4, 537.3, 630.1]
+covers = "case; the antennas above it stand 4 mm behind it, 23 mm deep in all"
+source = "https://github.com/Xinyuan-LilyGO/LilyGoLib/tree/master/case/t-lora-pager"
+confidence = "cad"
 edge_radius_mm = 4.0
 front_edge_radius_mm = 2.0
 appendage = "none"
 
-[[antenna]]
-name = "AntennaRight"
-start = [502.75, 268.8]
-end = [502.75, 1.0]
-# At its base the measurement would take in the case top and spin it into a disc.
-max_width = 34
+# The flat paddle antennas, behind the case. Thickness 4 mm is the published 23 less the case.
+[[thin]]
+# Follows the case's rounded corner, so the antenna drawn behind it leaves no sliver there.
+polygon = [[455, 0], [540, 0], [540, 292], [536.5, 290], [533, 272], [524, 260], [510, 251], [492, 246.8], [455, 246.8]]
+depth_mm = 4.0
+z_mm = -11.4
+edge_radius_mm = 1.5
+color = "#1c1c1e"
 
-[[antenna]]
-name = "AntennaLeft"
-start = [52.8, 251.2]
-end = [52.8, 5.3]
-max_width = 30
+[[thin]]
+bbox = [20.0, 0.0, 90.0, 245.4]
+depth_mm = 4.0
+z_mm = -11.4
+edge_radius_mm = 1.5
+color = "#1c1c1e"
+
+[materials]
+panel = { color = "#5f6164", roughness = 0.55 }
+ink   = { color = "#e8e8e8", roughness = 0.6 }
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+screw = { color = "#141414", roughness = 0.5 }
+paddle = { color = "#1c1c1e", roughness = 0.5 }
 
 # The orange piece hanging off the bottom-right corner is the drawing's lanyard, not part of the
 # case; built at case depth it reads as a lump, so it's left out. The key labels and the bar under
@@ -35,6 +50,166 @@ max_width = 30
 fill = ["#f8ae59", "#cf8740"]
 min_bbox_area_mm2 = 90
 role = "skip"
+
+# Back: the raised panel, the brass tripod nut, four inserts, screws, the antenna hinges and the printed marks.
+[[solid]]
+name = "Panel"
+material = "panel"
+center_mm = [0.0, 37.9, -9.65]
+size_mm = [66.0, 51.83, 0.2]
+radius_mm = 6.0
+
+[[solid]]
+name = "Nut"
+shape = "cylinder"
+material = "brass"
+center_mm = [-0.15, 59.42, -10.2]
+size_mm = [8.0, 8.0, 1.4]
+
+[[solid]]
+name = "NutHole"
+shape = "cylinder"
+material = "screw"
+center_mm = [-0.15, 59.42, -10.9]
+size_mm = [4.5, 4.5, 0.2]
+
+[[solid]]
+name = "TopHole"
+shape = "cylinder"
+material = "screw"
+center_mm = [-7.81, 60.03, -9.8]
+size_mm = [3.4, 3.4, 0.3]
+
+[[solid]]
+name = "Insert0"
+shape = "cylinder"
+material = "brass"
+center_mm = [28.02, 51.15, -9.85]
+size_mm = [3.0, 3.0, 0.3]
+
+[[solid]]
+name = "Insert1"
+shape = "cylinder"
+material = "brass"
+center_mm = [-28.02, 51.15, -9.85]
+size_mm = [3.0, 3.0, 0.3]
+
+[[solid]]
+name = "Insert2"
+shape = "cylinder"
+material = "brass"
+center_mm = [28.02, 34.46, -9.85]
+size_mm = [3.0, 3.0, 0.3]
+
+[[solid]]
+name = "Insert3"
+shape = "cylinder"
+material = "brass"
+center_mm = [-28.48, 34.76, -9.85]
+size_mm = [3.0, 3.0, 0.3]
+
+[[solid]]
+name = "Screw0"
+shape = "cylinder"
+material = "screw"
+center_mm = [-40.89, 30.93, -9.8]
+size_mm = [4.0, 4.0, 0.3]
+
+[[solid]]
+name = "Screw1"
+shape = "cylinder"
+material = "screw"
+center_mm = [37.52, 7.96, -9.8]
+size_mm = [4.0, 4.0, 0.3]
+
+[[solid]]
+name = "Screw2"
+shape = "cylinder"
+material = "screw"
+center_mm = [-37.37, 8.12, -9.8]
+size_mm = [4.0, 4.0, 0.3]
+
+[[solid]]
+name = "HingeRight"
+shape = "cylinder"
+material = "paddle"
+center_mm = [39.36, 60.03, -11.4]
+size_mm = [9.0, 9.0, 4.0]
+
+[[solid]]
+name = "HingeRightScrew"
+shape = "cylinder"
+material = "brass"
+center_mm = [39.36, 60.03, -13.45]
+size_mm = [4.0, 4.0, 0.3]
+
+[[solid]]
+name = "HingeLeft"
+shape = "cylinder"
+material = "paddle"
+center_mm = [-38.59, 60.49, -11.4]
+size_mm = [9.0, 9.0, 4.0]
+
+[[solid]]
+name = "HingeLeftScrew"
+shape = "cylinder"
+material = "brass"
+center_mm = [-38.59, 60.49, -13.45]
+size_mm = [4.0, 4.0, 0.3]
+
+[[solid]]
+name = "NameText"
+material = "ink"
+center_mm = [0.0, 25.73, -9.8]
+size_mm = [42.0, 4.4, 0.1]
+
+[[solid]]
+name = "Mark0"
+material = "ink"
+center_mm = [18.68, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
+
+[[solid]]
+name = "Mark1"
+material = "ink"
+center_mm = [15.31, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
+
+[[solid]]
+name = "Mark2"
+material = "ink"
+center_mm = [11.94, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
+
+[[solid]]
+name = "Mark3"
+material = "ink"
+center_mm = [8.58, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
+
+[[solid]]
+name = "Mark4"
+material = "ink"
+center_mm = [-10.41, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
+
+[[solid]]
+name = "Mark5"
+material = "ink"
+center_mm = [-13.78, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
+
+[[solid]]
+name = "Mark6"
+material = "ink"
+center_mm = [-17.15, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
+
+[[solid]]
+name = "Mark7"
+material = "ink"
+center_mm = [-20.52, 5.36, -9.7]
+size_mm = [1.6, 4.8, 0.1]
 
 # The display's visible area, for the radio's live screen.
 [screen]

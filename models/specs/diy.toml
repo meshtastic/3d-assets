@@ -1,0 +1,276 @@
+# diy: the flasher's picture for DIY builds, a 30-pin ESP32-WROOM-32D dev board, USB to the left.
+# Scale: the WROOM-32D module is 18 x 25.5 x 3.1 mm
+# (https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf),
+# which puts the drawn pins at 2.54 mm and the board at 57 x 28.3 mm. Clone boards differ; other
+# component heights, and the headers underneath, are estimates.
+
+[size]
+width_mm = 57.0
+height_mm = 28.3
+depth_mm = 13.0
+board_mm = 1.6
+scale_by = "width"
+appendage = "none"
+covers = "board with USB socket, parts and headers"
+source = "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf"
+confidence = "estimated"
+
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+screw  = { color = "#141414", roughness = 0.5 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+metal  = { color = "#c8c8c8", roughness = 0.35, metallic = 1.0 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+white  = { color = "#e6e2d6", roughness = 0.6 }
+fr4    = { color = "#56604a", roughness = 0.7 }
+pcb    = { color = "#1f1f20", roughness = 0.6 }
+
+[[block]]
+name = "Module"
+bbox = [1037, 782, 1603, 1176]
+h = 0.8
+side_color = "#303a35"
+
+[[block]]
+name = "Shield"
+bbox = [1055, 798, 1445, 1149]
+h = 3.1
+radius_mm = 0.6
+side_color = "#cbcccb"
+
+[[block]]
+name = "USB"
+bbox = [339, 892, 456, 1059]
+h = 2.8
+side_color = "#cbcccb"
+
+[[block]]
+name = "ButtonEN"
+bbox = [367, 764, 456, 821]
+h = 1.6
+side_color = "#b7b7b7"
+
+[[block]]
+name = "ButtonENCap"
+bbox = [388, 771, 433, 815]
+h = 2.4
+radius_mm = 0.9
+side_color = "#606161"
+
+[[block]]
+name = "ButtonBOOT"
+bbox = [367, 1130, 456, 1187]
+h = 1.6
+side_color = "#b7b7b7"
+
+[[block]]
+name = "ButtonBOOTCap"
+bbox = [388, 1137, 433, 1181]
+h = 2.4
+radius_mm = 0.9
+side_color = "#606161"
+
+[[block]]
+name = "UART"
+bbox = [591, 1073, 699, 1180]
+h = 0.9
+side_color = "#2b2b2b"
+
+[[block]]
+name = "Regulator"
+bbox = [575, 810, 714, 870]
+h = 1.6
+side_color = "#2b2b2b"
+
+[[solid]]
+name = "HeaderTop"
+material = "port"
+center_mm = [0.00, 26.90, -2.05]
+size_mm = [38.10, 2.50, 2.50]
+
+[[solid]]
+name = "HeaderTopPin0"
+material = "brass"
+center_mm = [-17.78, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin1"
+material = "brass"
+center_mm = [-15.24, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin2"
+material = "brass"
+center_mm = [-12.70, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin3"
+material = "brass"
+center_mm = [-10.16, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin4"
+material = "brass"
+center_mm = [-7.62, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin5"
+material = "brass"
+center_mm = [-5.08, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin6"
+material = "brass"
+center_mm = [-2.54, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin7"
+material = "brass"
+center_mm = [0.00, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin8"
+material = "brass"
+center_mm = [2.54, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin9"
+material = "brass"
+center_mm = [5.08, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin10"
+material = "brass"
+center_mm = [7.62, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin11"
+material = "brass"
+center_mm = [10.16, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin12"
+material = "brass"
+center_mm = [12.70, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin13"
+material = "brass"
+center_mm = [15.24, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderTopPin14"
+material = "brass"
+center_mm = [17.78, 26.90, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottom"
+material = "port"
+center_mm = [0.00, 1.40, -2.05]
+size_mm = [38.10, 2.50, 2.50]
+
+[[solid]]
+name = "HeaderBottomPin0"
+material = "brass"
+center_mm = [-17.78, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin1"
+material = "brass"
+center_mm = [-15.24, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin2"
+material = "brass"
+center_mm = [-12.70, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin3"
+material = "brass"
+center_mm = [-10.16, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin4"
+material = "brass"
+center_mm = [-7.62, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin5"
+material = "brass"
+center_mm = [-5.08, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin6"
+material = "brass"
+center_mm = [-2.54, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin7"
+material = "brass"
+center_mm = [0.00, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin8"
+material = "brass"
+center_mm = [2.54, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin9"
+material = "brass"
+center_mm = [5.08, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin10"
+material = "brass"
+center_mm = [7.62, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin11"
+material = "brass"
+center_mm = [10.16, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin12"
+material = "brass"
+center_mm = [12.70, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin13"
+material = "brass"
+center_mm = [15.24, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+
+[[solid]]
+name = "HeaderBottomPin14"
+material = "brass"
+center_mm = [17.78, 1.40, -6.30]
+size_mm = [0.64, 0.64, 6.00]
+

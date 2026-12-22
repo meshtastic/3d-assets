@@ -1,6 +1,12 @@
 # t-echo: LILYGO T-Echo with its stock antenna, front view.
 # Size: https://cdn.shopify.com/s/files/1/0617/7190/7253/products/size_e2db0b9f-9eb7-40b3-a7e6-4ac21476e823.jpg
 # LILYGO's size image; their STL measures 67.01 x 54.29 x 24.24. 127 mm tall with the stock antenna.
+# USB, buttons and top face are measured from that STL, used for measurement only:
+# https://github.com/Xinyuan-LilyGO/T-Echo/blob/main/dimensions/t-echo_3d.stl
+# The back (label, M3 inserts, window, screw) is scaled from LILYGO's straight-on photo:
+# https://lilygo.cc/cdn/shop/files/T-echo_1_1.jpg
+# Model frame: x from the center line as seen from the front, y up from the bottom, z out of the
+# front with 0 the middle of the case.
 [size]
 width_mm = 53.8
 height_mm = 67
@@ -14,10 +20,132 @@ edge_radius_mm = 4.0
 front_edge_radius_mm = 2.0
 appendage = "none"
 
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+button = { color = "#c9cacc", roughness = 0.55 }
+label  = { color = "#f6f6f4", roughness = 0.4 }
+ink    = { color = "#2a2b2d", roughness = 0.7 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+
 [[antenna]]
 name = "Antenna"
+z_mm = 1.3
 start = [168.65, 223.3]
 end = [168.65, 0.8]
+
+# Right side: USB-C.
+[[solid]]
+name = "USBC"
+material = "port"
+center_mm = [26.9, 13.3, 1.1]
+size_mm = [0.4, 8.9, 3.2]
+radius_mm = 1.6
+
+# Left side: the two square nubs.
+[[solid]]
+name = "SideButtonLower"
+material = "button"
+center_mm = [-27.0, 6.4, 4.8]
+size_mm = [0.8, 5.0, 5.0]
+radius_mm = 0.6
+
+[[solid]]
+name = "SideButtonUpper"
+material = "button"
+center_mm = [-27.0, 35.8, 4.8]
+size_mm = [0.8, 5.0, 5.0]
+radius_mm = 0.6
+
+# The round button on the step and the small one on top.
+[[solid]]
+name = "LedgeButton"
+shape = "cylinder"
+axis = "y"
+material = "button"
+center_mm = [-14.7, 50.1, 2.0]
+size_mm = [9.7, 1.2, 9.7]
+
+[[solid]]
+name = "TopButton"
+shape = "cylinder"
+axis = "y"
+material = "button"
+center_mm = [0.8, 67.2, 5.9]
+size_mm = [5.5, 1.2, 5.5]
+
+# Back: the pinout label, two M3 inserts, the window and a screw.
+[[solid]]
+name = "Label"
+material = "label"
+center_mm = [10.3, 45.0, -12.2]
+size_mm = [30.0, 36.0, 0.15]
+radius_mm = 2.0
+
+[[solid]]
+name = "LabelLower"
+material = "label"
+center_mm = [0.0, 15.0, -12.2]
+size_mm = [50.0, 24.0, 0.15]
+radius_mm = 2.0
+
+[[solid]]
+name = "LabelName"
+material = "ink"
+center_mm = [9.0, 56.0, -12.3]
+size_mm = [19.0, 3.4, 0.1]
+
+[[solid]]
+name = "LabelModel"
+material = "ink"
+center_mm = [9.0, 50.0, -12.3]
+size_mm = [21.0, 3.4, 0.1]
+
+[[solid]]
+name = "InsertRight"
+shape = "cylinder"
+axis = "z"
+material = "brass"
+center_mm = [15.7, 37.4, -12.35]
+size_mm = [5.2, 5.2, 0.4]
+
+[[solid]]
+name = "InsertHoleRight"
+shape = "cylinder"
+axis = "z"
+material = "port"
+center_mm = [15.7, 37.4, -12.5]
+size_mm = [2.8, 2.8, 0.3]
+
+[[solid]]
+name = "InsertLeft"
+shape = "cylinder"
+axis = "z"
+material = "brass"
+center_mm = [-13.2, 37.4, -12.35]
+size_mm = [5.2, 5.2, 0.4]
+
+[[solid]]
+name = "InsertHoleLeft"
+shape = "cylinder"
+axis = "z"
+material = "port"
+center_mm = [-13.2, 37.4, -12.5]
+size_mm = [2.8, 2.8, 0.3]
+
+[[solid]]
+name = "Window"
+material = "ink"
+center_mm = [2.3, 29.5, -12.35]
+size_mm = [15.6, 8.3, 0.2]
+radius_mm = 1.0
+
+[[solid]]
+name = "Screw"
+shape = "cylinder"
+axis = "z"
+material = "ink"
+center_mm = [-20.0, 41.5, -12.3]
+size_mm = [3.0, 3.0, 0.3]
 
 # The display's visible area, for the radio's live screen.
 [screen]

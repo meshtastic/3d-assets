@@ -1,0 +1,90 @@
+# mini-epaper-s3: LILYGO T-Mini E-Paper S3 Kit, front view (radio module and its 18350 battery pack).
+# Size, 102 x 53 x 24.5 mm with the antenna: LILYGO's sheet, images/Mini.jpg in
+# https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3 . The pack's depth (20), how far it sits
+# back, the antenna's depth, ports and back ribs are estimated from the photos there.
+# Model frame: x from the center line, y up from the bottom of the case.
+[size]
+width_mm = 53.0
+height_mm = 102.0
+depth_mm = 24.5
+body_height_mm = 101.0
+scale_by = "width"
+fit_bbox = [9.2, 0.5, 395.0, 734.5]
+appendage = "none"
+covers = "module, battery pack and antenna"
+source = "https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3/blob/HEAD/images/Mini.jpg"
+confidence = "estimated"  # outline is vendor, depths are estimated from photos
+edge_radius_mm = 1.2
+front_edge_radius_mm = 0.6
+
+[materials]
+port = { color = "#0c0c0d", roughness = 0.6 }
+rib = { color = "#2a2a2b", roughness = 0.7 }
+
+[[antenna]]
+name = "Antenna"
+start = [304.0, 431.0]
+end = [304.0, 0.5]
+max_width = 70.0
+z_mm = -5.0
+
+# The battery pack is shallower than the module.
+[[thin]]
+bbox = [0.0, 380.0, 207.0, 740.0]
+depth_mm = 20.0
+z_mm = -1.75
+edge_radius_mm = 1.5
+
+[[solid]]
+name = "USBC"
+material = "port"
+center_mm = [13.7, 0.0, 5.0]
+size_mm = [8.9, 0.4, 3.2]
+radius_mm = 1.6
+
+[[solid]]
+name = "Qwiic"
+material = "port"
+center_mm = [13.7, 0.0, -6.0]
+size_mm = [5.0, 0.4, 2.5]
+
+# Ribs across the back of the module.
+[[solid]]
+name = "Rib1"
+material = "rib"
+center_mm = [13.7, 7.0, -12.6]
+size_mm = [18.0, 2.4, 0.8]
+radius_mm = 0.4
+
+[[solid]]
+name = "Rib2"
+material = "rib"
+center_mm = [13.7, 13.0, -12.6]
+size_mm = [18.0, 2.4, 0.8]
+radius_mm = 0.4
+
+[[solid]]
+name = "Rib3"
+material = "rib"
+center_mm = [13.7, 19.0, -12.6]
+size_mm = [18.0, 2.4, 0.8]
+radius_mm = 0.4
+
+[[solid]]
+name = "Rib4"
+material = "rib"
+center_mm = [13.7, 25.0, -12.6]
+size_mm = [18.0, 2.4, 0.8]
+radius_mm = 0.4
+
+[[solid]]
+name = "Rib5"
+material = "rib"
+center_mm = [13.7, 31.0, -12.6]
+size_mm = [18.0, 2.4, 0.8]
+radius_mm = 0.4
+
+[screen]
+bbox = [248.2, 488.4, 354.8, 654.3]
+# Panel: firmware variants/esp32s3/mini-epaper-s3 (GDEW0102T4 e-paper).
+panel = "eink"

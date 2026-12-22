@@ -1,0 +1,165 @@
+# heltec_v4_r8_base: Heltec WiFi LoRa 32 V4-R8, the bare board seen from the display side.
+# drawings/ holds the flasher's drawing without its "R8" badge.
+# Size and board layout from the datasheet's mechanical drawing (page 15): https://resource.heltec.cn/download/WiFi_LoRa_32_V4-R8/datasheet/WiFi_LoRa_32_V4R8.pdf
+# It shows the V4's outline and part layout, so the part boxes are the V4's (see heltec_v4.toml), measured from
+# Heltec's V4.3.1 CAD: https://resource.heltec.cn/download/WiFi_LoRa_32_V4/3D/HTIT-WB32LAF_V4.3.1(1).step
+drawing = "drawings/heltec_v4_r8_base.svg"
+
+[size]
+width_mm = 51.69
+height_mm = 25.4
+depth_mm = 10.7
+board_mm = 1.6
+scale_by = "width"
+# The published size is the board, without the USB-C standing past its edge.
+fit_bbox = [204.4, 356.5, 846.2, 665.3]
+# The drawing is a little short for the published 51.69 x 25.40.
+stretch = 1.02
+covers = "bare PCB with its display, no headers or antenna"
+source = "https://resource.heltec.cn/download/WiFi_LoRa_32_V4-R8/datasheet/WiFi_LoRa_32_V4R8.pdf"
+confidence = "vendor"
+
+[[block]]
+name = "Display"
+bbox = [383.73, 392.19, 810.33, 629.59]
+h = 5.5
+
+[[block]]
+name = "USBC"
+bbox = [181.0, 456.0, 273.0, 566.0]
+h = 3.2
+material = "metal"
+
+[[block]]
+name = "ButtonPRG"
+bbox = [209.0, 387.0, 272.0, 432.0]
+h = 2.5
+material = "metal"
+
+[[block]]
+name = "ButtonRST"
+bbox = [209.0, 587.0, 272.0, 632.0]
+h = 2.5
+material = "metal"
+
+[[block]]
+name = "UFL"
+bbox = [814.0, 491.0, 844.0, 533.0]
+h = 1.26
+material = "brass"
+radius_mm = 1.4
+
+[[solid]]
+name = "Chip1"
+material = "chip"
+center_mm = [0.68, 7.67, -1.20]
+size_mm = [7.00, 7.00, 0.80]
+
+[[solid]]
+name = "Chip2"
+material = "chip"
+center_mm = [-18.10, 12.70, -1.30]
+size_mm = [3.00, 3.02, 1.00]
+
+[[solid]]
+name = "Chip3"
+material = "chip"
+center_mm = [10.22, 9.58, -1.35]
+size_mm = [2.80, 2.90, 1.10]
+
+[[solid]]
+name = "Chip4"
+material = "chip"
+center_mm = [-13.00, 17.92, -1.35]
+size_mm = [2.90, 2.80, 1.10]
+
+[[solid]]
+name = "Chip5"
+material = "chip"
+center_mm = [-15.05, 20.19, -1.35]
+size_mm = [2.80, 2.90, 1.10]
+
+[[solid]]
+name = "Chip6"
+material = "chip"
+center_mm = [-17.22, 18.49, -1.35]
+size_mm = [2.80, 2.90, 1.10]
+
+[[solid]]
+name = "Chip7"
+material = "chip"
+center_mm = [-17.22, 6.89, -1.35]
+size_mm = [2.80, 2.90, 1.10]
+
+[[solid]]
+name = "Chip8"
+material = "chip"
+center_mm = [-13.21, 7.75, -1.35]
+size_mm = [2.80, 2.90, 1.10]
+
+[[solid]]
+name = "Chip9"
+material = "chip"
+center_mm = [-12.62, 12.70, -1.35]
+size_mm = [2.80, 2.90, 1.10]
+
+[[solid]]
+name = "Connector10"
+material = "jst"
+center_mm = [14.69, 12.70, -2.60]
+size_mm = [5.30, 15.00, 3.60]
+radius_mm = 0.3
+
+[[solid]]
+name = "Mouth10"
+material = "chip"
+center_mm = [12.02, 12.70, -2.60]
+size_mm = [0.1, 9.75, 1.98]
+
+[[solid]]
+name = "Connector11"
+material = "jst"
+center_mm = [-22.69, 8.12, -2.50]
+size_mm = [4.20, 4.25, 3.40]
+radius_mm = 0.3
+
+[[solid]]
+name = "Mouth11"
+material = "chip"
+center_mm = [-24.81, 8.12, -2.50]
+size_mm = [0.1, 2.76, 1.87]
+
+[[solid]]
+name = "Connector12"
+material = "jst"
+center_mm = [-22.69, 17.28, -2.50]
+size_mm = [4.20, 4.25, 3.40]
+radius_mm = 0.3
+
+[[solid]]
+name = "Mouth12"
+material = "chip"
+center_mm = [-24.81, 17.28, -2.50]
+size_mm = [0.1, 2.76, 1.87]
+
+[[solid]]
+name = "UFL13"
+material = "brass"
+center_mm = [-8.97, 15.80, -1.43]
+size_mm = [3.00, 3.10, 1.26]
+shape = "cylinder"
+axis = "z"
+
+[materials]
+metal = { color = "#b9bcc0", roughness = 0.35, metallic = 1.0 }
+jst = { color = "#e6e1d0", roughness = 0.6 }
+chip = { color = "#1b1b1d", roughness = 0.6 }
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+
+# The display's visible area, for the radio's live screen: between the module's corner screws.
+[screen]
+bbox = [446.0, 405.0, 749.0, 617.0]
+# Panel: firmware variants/esp32s3/heltec_v4_r8, env heltec-v4-r8-oled (USE_SSD1306). Pixel color isn't published;
+# blue as on the V4.
+panel = "oled"
+light = "#4da6ff"
