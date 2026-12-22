@@ -39,7 +39,7 @@ Without `--check-only`, `export.py` reports what a room's `.blend` holds (meshes
 
 ## Publishing
 
-The rooms are release assets of this repo, under tags `xr-rooms-v<n>`, and the app reads `cinema-rooms.json` from the release it pins. The bake needs a GPU for hours, so the rooms are built locally and staged:
+The rooms are release assets of this repo, under tags `xr-rooms-v<n>`, and the app reads `cinema-rooms.json` from the `xr-rooms` release, which always lists the newest one. The bake needs a GPU for hours, so the rooms are built locally and staged:
 
 ```sh
 environments/android-xr/build.sh
@@ -47,7 +47,12 @@ environments/android-xr/stage.sh xr-rooms-v1
 git tag xr-rooms-v1 && git push origin xr-rooms-v1
 ```
 
-`stage.sh` uploads every room to a draft release. Pushing the tag runs `.github/workflows/xr-rooms.yml`, which downloads the staged files, writes `cinema-rooms.json` with `manifest.py` and publishes the release. A release is never changed once published: a new build gets a new tag.
+`stage.sh` uploads every room to a draft release. Pushing the tag runs `.github/workflows/xr-rooms.yml`, which downloads the staged files, writes `cinema-rooms.json` with `manifest.py`, publishes the release and copies `cinema-rooms.json` to the `xr-rooms` release. Apps already installed then offer the changed rooms as updates. Run the workflow by hand with a published tag to finish a publish that stopped partway, or to take the app back to an older build.
+
+- A numbered release is never changed or deleted once published, since an app offline or behind may still hold its list. A new build gets a new tag.
+- Each release carries every room. Rebuild only the rooms that changed and keep the other files as they are, because the app offers any file whose SHA-256 differs as an update.
+- Every app version reads the same `cinema-rooms.json`, so its format only gains fields. A breaking format is a new file name.
+- A new room that needs newer app code goes in `ROOM_MIN_SCHEMA` in `manifest.py`. A rebuilt room that older apps can't show gets a new id, so they keep the one they have.
 
 `cinema-rooms.json` lists each room with its files by role (`geometry`, `lighting`, `anchors`, `props`, `earthGround`, `earthLights`, `earthClouds`), each with its URL, size and SHA-256, which the app checks before it keeps a download. `schemaVersion` is the format it is written in, and `minSchemaVersion` the oldest app format that can read it.
 

@@ -6,8 +6,8 @@ The release download URL is where the release serves its assets, such as
 https://github.com/meshtastic/3d-assets/releases/download/xr-rooms-v1. A room is a <room>.glb with
 its <room>_ibl.zip; each other file beside it that a role below names joins it. Files are listed by
 role, each with its URL, size and SHA-256, which the app checks before it keeps a download.
-Bump SCHEMA_VERSION for any change an older app reads wrongly, and MIN_SCHEMA_VERSION when older
-apps must stop reading the file.
+Every app version reads the same file, so its format only gains fields; a breaking format is a new
+file name. A room that needs a newer app goes in ROOM_MIN_SCHEMA with the app's schema version.
 """
 import hashlib
 import json
@@ -18,6 +18,9 @@ from datetime import datetime, timezone
 SCHEMA_VERSION = 1
 MIN_SCHEMA_VERSION = 1
 NAME = "cinema-rooms.json"
+
+# Room id to the oldest app schema that can show it; a room not named here works in every app.
+ROOM_MIN_SCHEMA = {}
 
 # Role and the suffix after the room id; geometry and lighting are required.
 ROLES = [
@@ -62,7 +65,13 @@ def manifest(folder, base):
         missing = REQUIRED - files.keys()
         if missing:
             sys.exit(f"{room} has no {', '.join(sorted(missing))}")
-        out.append({"id": room, "nameKey": room, "files": files})
+        entry = {"id": room, "nameKey": room, "files": files}
+        if room in ROOM_MIN_SCHEMA:
+            entry["minSchemaVersion"] = ROOM_MIN_SCHEMA[room]
+        out.append(entry)
+    unknown = ROOM_MIN_SCHEMA.keys() - {r["id"] for r in out}
+    if unknown:
+        sys.exit(f"ROOM_MIN_SCHEMA names no built room: {', '.join(sorted(unknown))}")
     if not out:
         sys.exit(f"no rooms in {folder}")
     return {

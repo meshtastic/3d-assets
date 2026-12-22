@@ -2,21 +2,22 @@ name: Android XR rooms
 
 # The rooms bake on a GPU for hours, more than a hosted runner can give, so they are built locally
 # and staged as a draft release (environments/android-xr/stage.sh). Pushing the tag lists the
-# staged files in cinema-rooms.json, attaches it and publishes the release.
+# staged files in cinema-rooms.json, attaches it, publishes the release and points the app at it: the
+# app reads the copy of cinema-rooms.json on the CATALOG release, whose address never changes.
 on:
   push:
     tags: ["xr-rooms-v*"]
   workflow_dispatch:
     inputs:
       tag:
-        description: The staged release's tag, like xr-rooms-v1
+        description: The release's tag, like xr-rooms-v1; an older one takes the app back to it
         required: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: xr-rooms-${{ github.ref }}
+  group: xr-rooms
   cancel-in-progress: false
 
 jobs:
@@ -27,27 +28,49 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ inputs.tag || github.ref_name }}
+      CATALOG: xr-rooms
     steps:
       - uses: actions/checkout@v7
-      - name: Find the draft release
+      # A published release is left as it is, so a rerun or a rollback only points the app at it.
+      - name: Find the release
+        id: release
         run: |
+          case "$TAG" in xr-rooms-v*) ;; *) echo "::error::$TAG is not an xr-rooms-v tag."; exit 1 ;; esac
           draft="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
-            --jq ".[] | select(.tag_name == \"$TAG\" and .draft) | .id")"
+            --jq ".[] | select(.tag_name == \"$TAG\") | .draft")"
           if [ -z "$draft" ]; then
-            echo "::error::No draft release for $TAG. Stage one with environments/android-xr/stage.sh $TAG."
+            echo "::error::No release for $TAG. Stage one with environments/android-xr/stage.sh $TAG."
             exit 1
           fi
+          if [ "$(wc -l <<< "$draft")" -gt 1 ]; then
+            echo "::error::More than one release for $TAG. Delete the extra draft."
+            exit 1
+          fi
+          echo "draft=$draft" >> "$GITHUB_OUTPUT"
       - name: Download the staged rooms
+        if: steps.release.outputs.draft == 'true'
         run: |
           mkdir -p rooms
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir rooms --skip-existing
           rm -f rooms/cinema-rooms.json
           ls -la rooms
       - name: Write cinema-rooms.json
+        if: steps.release.outputs.draft == 'true'
         run: |
           python3 -I environments/android-xr/manifest.py rooms \
             "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG" cinema-rooms.json
       - name: Attach it and publish
+        if: steps.release.outputs.draft == 'true'
         run: |
           gh release upload "$TAG" cinema-rooms.json --repo "$GITHUB_REPOSITORY" --clobber
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
+      - name: Read the published list
+        if: steps.release.outputs.draft == 'false'
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern cinema-rooms.json
+      - name: Point the app at it
+        run: |
+          gh release view "$CATALOG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$CATALOG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Android XR room catalog" \
+              --notes "The room list the Android app reads. It points at the newest xr-rooms-v release."
+          gh release upload "$CATALOG" cinema-rooms.json --repo "$GITHUB_REPOSITORY" --clobber
