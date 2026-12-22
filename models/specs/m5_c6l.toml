@@ -1,0 +1,126 @@
+# m5_c6l: M5Stack Unit C6L, front view with both whip antennas.
+# Size 62 x 24 x 8 mm, 56 without the SMA sockets: https://docs.m5stack.com/en/unit/Unit_C6L and its
+# size drawing https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/U202-MODEL-SIZE-unit-2sma_page_01.png
+# Port and back details are measured on that drawing. The antennas are as drawn on the flasher.
+
+[size]
+width_mm = 24.0
+height_mm = 56.0
+depth_mm = 8.0
+scale_by = "width"
+fit_bbox = [539.0, 544.0, 684.0, 897.0]
+stretch = 0.951
+appendage = "none"
+covers = "case without SMA sockets and antennas"
+source = "https://docs.m5stack.com/en/unit/Unit_C6L"
+confidence = "cad"
+edge_radius_mm = 0.5
+front_edge_radius_mm = 0.5
+
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+screw  = { color = "#141414", roughness = 0.5 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+metal  = { color = "#c8c8c8", roughness = 0.35, metallic = 1.0 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+white  = { color = "#e6e2d6", roughness = 0.6 }
+fr4    = { color = "#56604a", roughness = 0.7 }
+pcb    = { color = "#1f1f20", roughness = 0.6 }
+
+[[antenna]]
+name = "LoRaSMA"
+start = [567.0, 545.0]
+end = [567.0, 492.0]
+radius_mm = 3.1
+material = "brass"
+dome = false
+
+[[antenna]]
+name = "LoRaSleeve"
+start = [567.0, 512.0]
+end = [567.0, 385.0]
+radius_mm = 3.6
+material = "port"
+dome = false
+
+[[antenna]]
+name = "LoRaWhip"
+start = [567.0, 385.0]
+end = [135.0, 340.0]
+radius_mm = 2.5
+material = "port"
+
+[[antenna]]
+name = "WiFiSMA"
+start = [654.0, 545.0]
+end = [654.0, 492.0]
+radius_mm = 3.1
+material = "brass"
+dome = false
+
+[[antenna]]
+name = "WiFiSleeve"
+start = [654.0, 512.0]
+end = [654.0, 385.0]
+radius_mm = 3.6
+material = "port"
+dome = false
+
+[[antenna]]
+name = "WiFiWhip"
+start = [654.0, 385.0]
+end = [384.0, 42.0]
+radius_mm = 2.5
+material = "port"
+
+# USB-C on the right side and the Grove socket at the bottom.
+[[solid]]
+name = "USBC"
+material = "metal"
+center_mm = [12.00, 20.00, 0.50]
+size_mm = [0.30, 9.00, 3.30]
+radius_mm = 1.6
+
+[[solid]]
+name = "USBCOpening"
+material = "port"
+center_mm = [12.15, 20.00, 0.50]
+size_mm = [0.20, 8.30, 2.50]
+radius_mm = 1.2
+
+[[solid]]
+name = "Grove"
+material = "white"
+center_mm = [0.00, -0.10, 1.40]
+size_mm = [10.00, 0.30, 4.60]
+radius_mm = 0.3
+
+# Back: the label recess and two screws.
+[[solid]]
+name = "Label"
+material = "button"
+center_mm = [0.00, 32.00, -4.03]
+size_mm = [18.00, 30.00, 0.10]
+radius_mm = 0.6
+
+[[solid]]
+name = "BackScrew0"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [0.00, 12.00, -4.05]
+size_mm = [4.20, 4.20, 0.20]
+
+[[solid]]
+name = "BackScrew1"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [0.00, 52.00, -4.05]
+size_mm = [4.20, 4.20, 0.20]
+
+# The display's visible area, for the radio's live screen.
+# Panel: 0.66 inch 64x48 SSD1306 (M5Stack), firmware variants/esp32c6/m5stack_unitc6l; 13.4 x 10 mm is taken as the lit area. Pixel color isn't published.
+[screen]
+bbox = [571, 643, 652, 707]
+panel = "oled"

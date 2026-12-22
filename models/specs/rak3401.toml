@@ -22,6 +22,9 @@ confidence = "vendor"
 
 [materials]
 shield = { color = "#c4c6c8", roughness = 0.35, metallic = 1.0 }
+connector = { color = "#202121", roughness = 0.6 }
+gold      = { color = "#dfac52", roughness = 0.3, metallic = 1.0 }
+hole      = { color = "#ededed", roughness = 0.5 }
 
 # Heights above the base board, read off the RAK19007 side view (about 10.2 px/mm): USB-C 3.3,
 # battery JST 6.0, solar JST 4.6, reset switch 1.8.
@@ -46,38 +49,51 @@ bbox = [54, 17, 91, 40]
 h = 1.8
 
 # RAK3401: its black 20 mm board spans the full width between the silkscreen line at y 95.8 and
-# the edge at y 238.6 (20.3 mm). It sits on the WisBlock connector; the 1.5 mm gap is estimated.
-# The RAK3400 module on it (23.5 x 15.3 mm in the drawing) is estimated at 2.0 mm, which brings
-# the core to the 4.5 mm RAK lists for its WisBlock cores (RAK3312 store page).
+# the edge at y 238.6 (20.3 mm). Its PCB is 1.0 mm on the connector; the RAK3400 module on it
+# (23.5 x 15.3 mm in the drawing) is estimated at 2.0 mm.
+# The core's board-to-board connector, 1.8 mm tall as RAK's RAK4631 core CAD shows for the same
+# WisBlock connector (see rak4631.toml), placed as on that core.
+[[block]]
+name = "CoreConnector"
+bbox = [192.8, 131.6, 205.5, 202.8]
+h = 1.8
+material = "connector"
+
 [[block]]
 name = "CoreBoard"
 bbox = [0.5, 95.8, 211.82, 238.6]
-base_mm = 1.5
-h = 2.5
+base_mm = 1.8
+h = 2.8
 side_color = "#202121"
 
 [[block]]
 name = "CoreModule"
 bbox = [22.7, 111.2, 187.9, 218.7]
-base_mm = 2.5
-h = 4.5
+base_mm = 2.8
+h = 4.8
 side_color = "#216749"
 
-# RAK13302 on the IO connector: 1.5 mm gap (estimated) + 1.0 mm PCB (drawing). Past y 435.15
-# there is no base board under it. The drawing's shield starts at y 327.9, 0.7 mm before the
-# 35 mm board would; the board follows the shield.
+# RAK13302 on the IO slot connector: its 1.0 mm PCB (drawing) at the same 1.8 mm, assumed to use
+# the same connector height. Past y 435.15 there is no base board under it. The drawing's shield
+# starts at y 327.9, 0.7 mm before the 35 mm board would; the board follows the shield.
+[[block]]
+name = "LoRaConnector"
+bbox = [158.3, 333.0, 171.7, 406.0]
+h = 1.8
+material = "connector"
+
 [[block]]
 name = "LoRaBoard"
 bbox = [0.5, 327.9, 175.87, 435.15]
-base_mm = 1.5
-h = 2.5
+base_mm = 1.8
+h = 2.8
 side_color = "#202121"
 
 [[block]]
 name = "LoRaBoardOverhang"
 bbox = [0.5, 435.15, 175.87, 579.15]
-base_mm = 1.5
-h = 2.5
+base_mm = 1.8
+h = 2.8
 hollow_under = true
 side_color = "#202121"
 
@@ -87,16 +103,16 @@ side_color = "#202121"
 [[block]]
 name = "LoRaShield"
 bbox = [27.8, 327.9, 134.4, 435.15]
-base_mm = 2.5
-h = 5.0
+base_mm = 2.8
+h = 5.3
 material = "shield"
 confidence = "estimated from photos"
 
 [[block]]
 name = "LoRaShieldOverhang"
 bbox = [27.8, 435.15, 134.4, 556.5]
-base_mm = 2.5
-h = 5.0
+base_mm = 2.8
+h = 5.3
 hollow_under = true
 material = "shield"
 confidence = "estimated from photos"
@@ -104,8 +120,81 @@ confidence = "estimated from photos"
 [[block]]
 name = "Inductor"
 bbox = [139.9, 442.9, 165.5, 470.5]
-base_mm = 2.5
-h = 5.5
+base_mm = 2.8
+h = 5.8
 hollow_under = true
 side_color = "#2a2b2c"
 confidence = "estimated from photos"
+
+# Under the RAK19007, as on the rak4631 (RAK19007 bottom view): slot D's connector across the
+# middle and slot C's along the left edge, about 0.9 mm tall (side view), and the four plated
+# mounting holes as gold pads (5.0 mm, hole 2.7 mm).
+[[solid]]
+name = "SlotD"
+material = "connector"
+center_mm = [1.75, 56.04, -0.95]
+size_mm = [7.2, 2.0, 0.9]
+radius_mm = 0.2
+
+[[solid]]
+name = "SlotC"
+material = "connector"
+center_mm = [-12.65, 41.04, -0.95]
+size_mm = [1.95, 7.2, 0.9]
+radius_mm = 0.2
+
+[[solid]]
+name = "PadUpperLeft"
+material = "gold"
+center_mm = [-10.79, 76.44, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleUpperLeft"
+material = "hole"
+center_mm = [-10.79, 76.44, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35
+
+[[solid]]
+name = "PadUpperRight"
+material = "gold"
+center_mm = [10.93, 76.44, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleUpperRight"
+material = "hole"
+center_mm = [10.93, 76.44, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35
+
+[[solid]]
+name = "PadLowerLeft"
+material = "gold"
+center_mm = [-10.93, 24.63, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleLowerLeft"
+material = "hole"
+center_mm = [-10.93, 24.63, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35
+
+[[solid]]
+name = "PadLowerRight"
+material = "gold"
+center_mm = [12.59, 22.9, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleLowerRight"
+material = "hole"
+center_mm = [12.59, 22.9, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35

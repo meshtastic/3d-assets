@@ -14,7 +14,7 @@ Runs on macOS and Linux. Needs `uv` and `curl`; Python 3.13 and the packages
 are fetched on first run. Each script's packages are pinned in the `.lock` file
 next to it, so every machine builds the same models; update one with
 `uv lock --script --upgrade models/<script>.py`. Each model is checked against the ARKit rules by `usdcheck.py`, converted to GLB
-by `usdz2glb.py`, and rendered from the GLB by `render.py`. Review
+by `usdz2glb.py`, checked again by `glbcheck.py`, and rendered from the GLB by `render.py`. Review
 `out/contact-sheet.html` before publishing. The build lists any vendor SVGs in
 the API that don't have a spec yet.
 
@@ -51,7 +51,7 @@ height_mm = 82.0
 depth_mm = 26.3
 covers = "case, excludes antenna"
 source = "https://…"     # where the numbers came from
-confidence = "vendor"    # vendor, retailer or estimated
+confidence = "vendor"    # vendor, cad, retailer or estimated (say from what)
 ```
 
 By default the drawing is scaled so its width matches `width_mm`. The outline
@@ -181,6 +181,20 @@ For a hand-tuned model, set `auto = false` and describe the parts with
 `[[part]]` rules (match an SVG class and place it as body or a raised layer),
 `[[lathe]]` (round parts such as antennas) and `[[box]]` (simple blocks such as
 buttons). Coordinates are SVG units. See `specs/rak_wismesh_pocket.toml`.
+
+## Checks
+
+`build.sh` fails a model that breaks an ARKit rule (`usdcheck.py`) or that `glbcheck.py` finds
+fault with: a surface seen from its inside, a part floating free of the rest, over 1.3 MB, or over
+45 draw calls. When one of those is right for the device, its spec allows exactly that much:
+
+```toml
+[check]
+floating = ["Puff_c_ffffff"]  # the parts that float
+draws = 60                    # a higher limit; also size (KB) and see_through (rays in a million)
+```
+
+An allowance the model doesn't need fails too.
 
 ## Banana for scale
 

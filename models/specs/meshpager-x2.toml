@@ -1,0 +1,45 @@
+# meshpager-x2: Seeed SenseCAP MeshPager X2, front view, with its whip antenna.
+# Size (without the antenna), 70 mm antenna and 2.0 inch display: https://wiki.seeedstudio.com/meshpager_x2_intro/
+# The power button on the right side is shown in
+# https://files.seeedstudio.com/wiki/MeshPagerX2/meshpager-x2-download-mode.webp; its size and the top fin's
+# depth are estimates. The USB-C port is left off: no reference shows where it is.
+[size]
+width_mm = 64.3
+height_mm = 110.6
+depth_mm = 26.85
+scale_by = "width"
+fit_bbox = [331.2, 323.2, 665.6, 900.7]  # the radio with its top fin; the antenna stands above it
+appendage = "none"
+covers = "case, excludes antenna"
+source = "https://wiki.seeedstudio.com/meshpager_x2_intro/"
+confidence = "vendor"
+body_color = "#9ca0a3"
+edge_radius_mm = 4.0
+front_edge_radius_mm = 2.0
+
+# The whip, drawn 74 mm from the boss (vendor: 70 mm, 10.5 mm across).
+[[antenna]]
+start = [409.8, 412.1]
+end = [409.8, 53.0]
+
+# The fin beside the antenna.
+[[thin]]
+bbox = [480.0, 323.0, 665.0, 437.0]
+depth_mm = 14.0
+edge_radius_mm = 3.0
+
+# The 2.0 inch 240 x 320 display, 40.6 x 30.5 mm, centered in the drawn window.
+[screen]
+bbox = [393.2, 542.5, 604.3, 700.9]
+# Panel: firmware variants/esp32s3/seeed_mesh_pager_x2 (ST7789P3 TFT).
+panel = "tft"
+
+[materials]
+button = { color = "#ec7044", roughness = 0.5 }
+
+[[solid]]
+name = "PowerButton"
+material = "button"
+center_mm = [31.9, 82.0, 0]
+size_mm = [1.4, 14.0, 7.0]
+radius_mm = 2.0

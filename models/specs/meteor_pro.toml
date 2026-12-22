@@ -1,0 +1,78 @@
+# meteor_pro: NomadStar Meteor Pro, front view. No screen.
+# Size 110 x 51 x 47 mm without the antenna: https://nomadstar.ch/meteor-pro/
+# Depth split from NomadStar's side photo (https://nomadstar.ch/wp-content/uploads/2025/06/Meteor_side2-710x1024.jpg),
+# estimates: a 32 mm case, then the belt clip and its stud behind. The stud takes it to about 41;
+# what the rest of the 47 covers isn't visible, so it isn't built.
+
+[size]
+width_mm = 51.0
+height_mm = 110.0
+depth_mm = 32.0
+scale_by = "width"
+fit_bbox = [423.5, 438.0, 642.0, 905.0]
+appendage = "none"
+covers = "case without antenna and belt clip"
+source = "https://nomadstar.ch/meteor-pro/"
+confidence = "estimated from photos"
+edge_radius_mm = 4.0
+front_edge_radius_mm = 4.0
+
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+screw  = { color = "#141414", roughness = 0.5 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+metal  = { color = "#c8c8c8", roughness = 0.35, metallic = 1.0 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+white  = { color = "#e6e2d6", roughness = 0.6 }
+fr4    = { color = "#56604a", roughness = 0.7 }
+pcb    = { color = "#1f1f20", roughness = 0.6 }
+
+[[block]]
+name = "Lid"
+bbox = [485.0, 491.0, 581.0, 851.0]
+h = 0.8
+radius_mm = 3.0
+
+[[antenna]]
+name = "Antenna"
+start = [489.5, 438.0]
+end = [489.5, 82.5]
+
+# Ribbed grips on both sides.
+[[solid]]
+name = "GripLeft"
+material = "screw"
+center_mm = [-25.20, 52.00, 0.00]
+size_mm = [0.80, 96.00, 22.00]
+radius_mm = 5.0
+
+[[solid]]
+name = "GripRight"
+material = "screw"
+center_mm = [25.20, 52.00, 0.00]
+size_mm = [0.80, 96.00, 22.00]
+radius_mm = 5.0
+
+# Belt clip and stud on the back (width is an estimate), and the USB-C dust cap on top.
+[[solid]]
+name = "Clip"
+material = "port"
+center_mm = [0.00, 62.00, -18.20]
+size_mm = [30.00, 76.00, 5.00]
+radius_mm = 4.0
+
+[[solid]]
+name = "ClipStud"
+material = "metal"
+shape = "cylinder"
+axis = "z"
+center_mm = [0.00, 82.00, -22.50]
+size_mm = [9.00, 9.00, 3.00]
+
+[[solid]]
+name = "USBCap"
+material = "port"
+center_mm = [5.50, 109.80, 0.00]
+size_mm = [10.00, 2.20, 7.00]
+radius_mm = 1.0
+

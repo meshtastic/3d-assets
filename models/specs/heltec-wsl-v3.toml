@@ -1,8 +1,8 @@
 # heltec-wsl-v3: Heltec Wireless Stick Lite V3, the bare board seen from the display side.
-# Size from the datasheet's mechanical drawing (read from a scanned image): https://resource.heltec.cn/download/Wireless_Stick_Lite_V3/HTIT-WSL_V3(Rev1.1).pdf
-# The board is 1.6 mm thick, measured off that drawing, which gives no figure for it. There is no
-# display: the parts are built flat on the board.
+# Size and heights from the datasheet drawing: https://resource.heltec.cn/download/Wireless_Stick_Lite_V3/HTIT-WSL_V3(Rev1.1).pdf
+# 1.6 board, 3.1 parts on the front and 3.5 connector on the back, read off its edge view. There is no display.
 [size]
+body_color = "#232325"
 width_mm = 58.08
 height_mm = 22.6
 depth_mm = 8.2
@@ -13,3 +13,40 @@ fit_bbox = [0.5, 10.4, 641.1, 258.4]
 covers = "bare PCB, no headers or antenna"
 source = "https://resource.heltec.cn/download/Wireless_Stick_Lite_V3/HTIT-WSL_V3(Rev1.1).pdf"
 confidence = "vendor"
+
+[[block]]
+name = "Shield"
+bbox = [150.0, 52.0, 546.0, 216.0]
+h = 3.1
+material = "metal"
+
+[[block]]
+name = "USBC"
+bbox = [0.0, 88.0, 68.0, 183.0]
+h = 3.1
+material = "metal"
+
+[[block]]
+name = "ButtonUser"
+bbox = [1.0, 14.0, 50.0, 38.0]
+h = 2.0
+material = "metal"
+
+[[block]]
+name = "ButtonReset"
+bbox = [1.0, 230.0, 50.0, 252.0]
+h = 2.0
+material = "metal"
+
+[[solid]]
+name = "Connector1"
+material = "jst"
+center_mm = [-26.64, 11.30, -2.55]
+size_mm = [3.40, 8.00, 3.50]
+radius_mm = 0.3
+
+[materials]
+metal = { color = "#b9bcc0", roughness = 0.35, metallic = 1.0 }
+jst = { color = "#e6e1d0", roughness = 0.6 }
+chip = { color = "#1b1b1d", roughness = 0.6 }
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }

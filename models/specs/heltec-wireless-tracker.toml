@@ -1,7 +1,8 @@
 # heltec-wireless-tracker: Heltec Wireless Tracker V1.1, the bare board seen from the display side.
 # Size from the datasheet's mechanical drawing (read from a scanned image): https://resource.heltec.cn/download/Wireless_Tracker/Wireless%20Tracker1.1.pdf
 # The PCB thickness isn't published; 1.0 mm is an estimate. The display stands 3.0 mm off the board, an estimate for
-# a small OLED or TFT module on its spacer: the published 14.4 mm takes in parts on the back and connectors; the other parts are built flat on the board.
+# a small OLED or TFT module on its spacer. The published 14.4 mm takes in parts on the back and connectors; the back
+# is left plain for want of a reference.
 # 65.84 includes the USB-C overhang (the PCB alone is 63.64). The spec table's 65.48 x 13.52 looks transposed;
 # the drawing is used. Its 14.40 depth includes the fitted headers.
 [size]
@@ -18,6 +19,31 @@ confidence = "vendor"
 name = "Display"
 bbox = [657.83, 842.78, 1199.13, 1118.98]
 h = 3.0
+
+# USB-C 3.2 is the usual Type-C shell; 2.0 for the buttons is an estimate.
+[[block]]
+name = "USBC"
+bbox = [450.0, 904.0, 585.0, 1057.0]
+h = 3.2
+material = "metal"
+
+[[block]]
+name = "ButtonUser"
+bbox = [502.0, 821.0, 585.0, 869.0]
+h = 2.0
+material = "metal"
+
+[[block]]
+name = "ButtonReset"
+bbox = [502.0, 1090.0, 585.0, 1136.0]
+h = 2.0
+material = "metal"
+
+[materials]
+metal = { color = "#b9bcc0", roughness = 0.35, metallic = 1.0 }
+jst = { color = "#e6e1d0", roughness = 0.6 }
+chip = { color = "#1b1b1d", roughness = 0.6 }
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
 
 # The display's visible area, for the radio's live screen.
 [screen]

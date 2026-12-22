@@ -1,0 +1,80 @@
+# heltec-mesh-pocket-v2: Heltec MeshPocket V2 (10000 mAh, Qi2 magnetic power bank), front view.
+# Size and the dimension drawing (side and bottom views): https://resource.heltec.cn/download/MeshPocket_V2/datasheet/MeshPocket_V2_1.0.1.pdf
+# Port, button and antenna positions are scaled from that drawing. The back ring is an estimate from its isometric view.
+[size]
+width_mm = 74.0
+height_mm = 104.5
+depth_mm = 13.9
+scale_by = "width"
+covers = "case, antenna folded into its slot"
+source = "https://resource.heltec.cn/download/MeshPocket_V2/datasheet/MeshPocket_V2_1.0.1.pdf"
+confidence = "vendor"
+edge_radius_mm = 3.0
+front_edge_radius_mm = 2.0
+
+# The display's visible area, for the radio's live screen.
+[screen]
+bbox = [320.8, 708.7, 474.7, 798.8]
+# Panel: firmware variants/nrf52840/heltec_mesh_pocket_v2 (TFT_NV3001B).
+panel = "tft"
+
+[materials]
+c_ffd532 = { color = "#ffd532", roughness = 0.5 }
+port   = { color = "#1d1d1f", roughness = 0.6 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+trim   = { color = "#c99f20", roughness = 0.5 }
+
+# Right side: the fold-out antenna in its slot and the RST button.
+[[solid]]
+name = "Antenna"
+material = "trim"
+center_mm = [36.95, 71.4, 0]  # shortened at the top to stay on the straight side
+size_mm = [0.5, 41.0, 8.1]
+radius_mm = 2.0
+
+[[solid]]
+name = "ResetButton"
+material = "button"
+center_mm = [37.0, 13.1, 0]
+size_mm = [0.4, 4.2, 4.2]
+radius_mm = 2.1
+
+# Left side: the power bank button.
+[[solid]]
+name = "PowerButton"
+material = "button"
+center_mm = [-37.2, 13.2, 0]
+size_mm = [0.8, 7.6, 3.5]
+radius_mm = 1.7
+
+# Bottom: the two USB-C ports.
+[[solid]]
+name = "USBC1"
+material = "port"
+center_mm = [-13.0, -0.1, 0]
+size_mm = [9.0, 0.4, 3.2]
+radius_mm = 1.6
+
+[[solid]]
+name = "USBC2"
+material = "port"
+center_mm = [12.5, -0.1, 0]
+size_mm = [9.0, 0.4, 3.2]
+radius_mm = 1.6
+
+# Back: the magnetic charging ring (diameter and height estimated).
+[[solid]]
+name = "Ring"
+material = "trim"
+shape = "cylinder"
+axis = "z"
+center_mm = [0, 70.0, -6.95]
+size_mm = [56.0, 56.0, 0.2]
+
+[[solid]]
+name = "RingCenter"
+material = "c_ffd532"
+shape = "cylinder"
+axis = "z"
+center_mm = [0, 70.0, -7.0]
+size_mm = [46.0, 46.0, 0.2]

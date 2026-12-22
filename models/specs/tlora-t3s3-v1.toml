@@ -1,6 +1,6 @@
 # tlora-t3s3-v1: LILYGO T3-S3 with its antenna, front view.
 # Size: https://wiki.lilygo.cc/products/t3-series/t3-s3/
-# The board is 1.2 mm and the OLED stands 3.0 mm off it, both estimates for a bare board with a small OLED module. The published 14 mm takes in the parts on the back, which aren't built.
+# The board is 1.2 mm and the OLED stands 3.0 mm off it, both estimates for a bare board with a small OLED module. The published 14 mm takes in the parts on the back.
 [size]
 width_mm = 66
 height_mm = 40.2
@@ -12,6 +12,110 @@ covers = "board with OLED and right-angle SMA; the antenna is built round"
 source = "https://wiki.lilygo.cc/products/t3-series/t3-s3/"
 confidence = "cad"
 appendage = "none"
+
+[materials]
+shield = { color = "#c6c7c4", roughness = 0.35, metallic = 1.0 }
+chip   = { color = "#141416", roughness = 0.5 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+jst    = { color = "#e8e4d6", roughness = 0.6 }
+
+# Component side (back), placed from LILYGO's straight-on V1.2 board photo
+# (https://wiki.lilygo.cc/products/t3-series/t3-s3/index/image/t3s3-1.jpg). Positions are scaled from
+# the photo; part heights are estimates, as are the USB-C, card slot and Boot button on the front.
+[[block]]
+name = "LoRaShield"
+bbox = [887.7, 1137.9, 1065.7, 1329.7]
+h = 2.4
+material = "shield"
+back = true
+
+[[block]]
+name = "MCU"
+bbox = [718.1, 1172.2, 821.3, 1272.9]
+h = 1
+material = "chip"
+back = true
+
+[[block]]
+name = "WifiAntenna"
+bbox = [575.7, 1140.3, 643.3, 1252.7]
+h = 0.8
+material = "shield"
+back = true
+
+[[block]]
+name = "SMABody"
+bbox = [1174.9, 1045.6, 1252.0, 1146.2]
+h = 6.3
+material = "brass"
+back = true
+
+[[block]]
+name = "RSTButton"
+bbox = [1087.1, 1353.4, 1132.2, 1384.1]
+h = 2
+material = "shield"
+back = true
+
+[[block]]
+name = "PowerSwitch"
+bbox = [1224.7, 1351.0, 1314.9, 1386.5]
+h = 3
+material = "chip"
+back = true
+
+[[block]]
+name = "BatteryJST"
+bbox = [1295.9, 1217.2, 1374.2, 1291.8]
+h = 4.5
+material = "jst"
+back = true
+
+[[block]]
+name = "QwiicLeft"
+bbox = [1355.2, 1045.6, 1402.7, 1119.0]
+h = 2.9
+material = "jst"
+back = true
+
+[[block]]
+name = "QwiicRight"
+bbox = [1355.2, 1137.9, 1402.7, 1213.7]
+h = 2.9
+material = "jst"
+back = true
+
+[[block]]
+name = "UFLTop"
+bbox = [656.4, 1308.4, 688.4, 1339.1]
+h = 1.2
+material = "brass"
+back = true
+
+[[block]]
+name = "UFLLower"
+bbox = [1106.1, 1047.9, 1139.3, 1078.7]
+h = 1.2
+material = "brass"
+back = true
+
+[[block]]
+name = "USBC"
+bbox = [1347.0, 1254.0, 1418.4, 1346.0]
+h = 3.2
+material = "shield"
+
+[[block]]
+name = "TFSlot"
+bbox = [1327.0, 1066.0, 1398.0, 1213.0]
+h = 1.9
+material = "shield"
+
+[[block]]
+name = "BootButton"
+bbox = [1182.0, 1216.0, 1229.0, 1302.0]
+h = 1.8
+material = "shield"
 
 [[antenna]]
 name = "Antenna"

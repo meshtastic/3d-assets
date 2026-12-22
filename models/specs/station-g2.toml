@@ -1,0 +1,254 @@
+# station-g2: B&Q Station G2, front view. A stack of PCB plates on nylon screws, open at the sides.
+# Size 110 x 58 x 22 mm (110 takes in the SMA): https://wiki.uniteng.com/en/meshtastic/station-g2
+# The drawing gives the 58 x 99.4 mm plates. Built from the wiki's photos (estimates): front plate,
+# aluminum plate and board as one 5.2 mm slab, a 6 mm gap on studs (the M3x6 studs in the wiki's
+# parts photo), then the back plate. Heads and cap nuts are estimates, so it comes out near 19 mm deep.
+
+[size]
+width_mm = 58.0
+height_mm = 99.4
+depth_mm = 5.2
+scale_by = "width"
+fit_bbox = [341.0, 258.8, 603.8, 709.2]
+covers = "the stacked plates without screws, back plate or antenna"
+source = "https://wiki.uniteng.com/en/meshtastic/station-g2"
+confidence = "estimated from photos"
+edge_radius_mm = 0.3
+front_edge_radius_mm = 0.3
+
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+screw  = { color = "#141414", roughness = 0.5 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+metal  = { color = "#c8c8c8", roughness = 0.35, metallic = 1.0 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+white  = { color = "#e6e2d6", roughness = 0.6 }
+fr4    = { color = "#56604a", roughness = 0.7 }
+pcb    = { color = "#1f1f20", roughness = 0.6 }
+
+[[block]]
+name = "Screw0"
+bbox = [354, 270, 376, 292]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw1"
+bbox = [568, 270, 590, 292]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw2"
+bbox = [354, 673, 376, 695]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw3"
+bbox = [568, 673, 590, 695]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw4"
+bbox = [468, 395, 490, 417]
+h = 2.0
+radius_mm = 2.4
+
+[[block]]
+name = "Screw5"
+bbox = [550, 501, 572, 523]
+h = 2.0
+radius_mm = 2.4
+
+# The antenna socket, drawn flat above the case, built round.
+[[antenna]]
+name = "SMA"
+start = [511.0, 259.0]
+end = [511.0, 224.3]
+radius_mm = 3.1
+material = "brass"
+dome = false
+
+# The plate edges seen from the sides.
+[[solid]]
+name = "AluminumEdge"
+material = "metal"
+center_mm = [0.00, 49.70, 0.00]
+size_mm = [58.10, 99.50, 2.00]
+radius_mm = 6.0
+
+[[solid]]
+name = "BoardEdge"
+material = "fr4"
+center_mm = [0.00, 49.70, -1.80]
+size_mm = [58.10, 99.50, 1.60]
+radius_mm = 6.0
+
+[[solid]]
+name = "BackPlate"
+material = "pcb"
+center_mm = [0.00, 49.70, -9.40]
+size_mm = [58.00, 99.40, 1.60]
+radius_mm = 6.0
+
+[[solid]]
+name = "Stud0"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-23.70, 94.50, -5.60]
+size_mm = [5.00, 5.00, 6.00]
+
+[[solid]]
+name = "Nut0"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-23.70, 94.50, -12.20]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Stud1"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [23.53, 94.50, -5.60]
+size_mm = [5.00, 5.00, 6.00]
+
+[[solid]]
+name = "Nut1"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [23.53, 94.50, -12.20]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Stud2"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-23.70, 5.56, -5.60]
+size_mm = [5.00, 5.00, 6.00]
+
+[[solid]]
+name = "Nut2"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [-23.70, 5.56, -12.20]
+size_mm = [5.00, 5.00, 4.00]
+
+[[solid]]
+name = "Stud3"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [23.53, 5.56, -5.60]
+size_mm = [5.00, 5.00, 6.00]
+
+[[solid]]
+name = "Nut3"
+material = "screw"
+shape = "cylinder"
+axis = "z"
+center_mm = [23.53, 5.56, -12.20]
+size_mm = [5.00, 5.00, 4.00]
+
+# In the gap, from the wiki's back and board photos (estimates): on the left side as seen from the
+# front, the GPS socket, Grove socket and 10-pin IO header; on the right, the three buttons beside
+# their icons; at the bottom, USB-C and the 5-pin power socket.
+[[solid]]
+name = "SocketGPS"
+material = "white"
+center_mm = [-26.20, 38.40, -4.80]
+size_mm = [5.60, 10.00, 4.40]
+radius_mm = 0.4
+
+[[solid]]
+name = "SocketGrove"
+material = "white"
+center_mm = [-26.20, 60.30, -4.80]
+size_mm = [5.60, 10.00, 4.40]
+radius_mm = 0.4
+
+[[solid]]
+name = "SocketIO"
+material = "white"
+center_mm = [-26.20, 84.00, -4.80]
+size_mm = [5.60, 16.00, 4.40]
+radius_mm = 0.4
+
+[[solid]]
+name = "ButtonProgram"
+material = "metal"
+center_mm = [27.30, 43.52, -3.40]
+size_mm = [2.20, 6.00, 2.50]
+
+[[solid]]
+name = "ButtonProgramCap"
+material = "button"
+center_mm = [28.90, 43.52, -3.40]
+size_mm = [1.40, 3.00, 1.60]
+radius_mm = 0.6
+
+[[solid]]
+name = "ButtonDownload"
+material = "metal"
+center_mm = [27.30, 22.11, -3.40]
+size_mm = [2.20, 6.00, 2.50]
+
+[[solid]]
+name = "ButtonDownloadCap"
+material = "button"
+center_mm = [28.90, 22.11, -3.40]
+size_mm = [1.40, 3.00, 1.60]
+radius_mm = 0.6
+
+[[solid]]
+name = "ButtonRestart"
+material = "metal"
+center_mm = [27.30, 13.29, -3.40]
+size_mm = [2.20, 6.00, 2.50]
+
+[[solid]]
+name = "ButtonRestartCap"
+material = "button"
+center_mm = [28.90, 13.29, -3.40]
+size_mm = [1.40, 3.00, 1.60]
+radius_mm = 0.6
+
+[[solid]]
+name = "USBC"
+material = "metal"
+center_mm = [0.00, 3.30, -4.20]
+size_mm = [8.90, 7.30, 3.20]
+radius_mm = 1.5
+
+[[solid]]
+name = "USBCOpening"
+material = "port"
+center_mm = [0.00, -0.40, -4.20]
+size_mm = [8.30, 0.20, 2.50]
+radius_mm = 1.2
+
+[[solid]]
+name = "PowerSocket"
+material = "white"
+center_mm = [-16.00, 2.80, -4.60]
+size_mm = [9.00, 5.80, 4.00]
+radius_mm = 0.4
+
+[[solid]]
+name = "Module"
+material = "metal"
+center_mm = [0.00, 18.00, -3.60]
+size_mm = [18.00, 18.00, 2.00]
+
+# The display's visible area, for the radio's live screen.
+# Panel: 1.3 inch OLED (wiki), firmware variants/esp32s3/station-g2. Pixel color isn't published.
+[screen]
+bbox = [411, 561, 540, 623]
+panel = "oled"

@@ -1,12 +1,13 @@
 # heltec-wireless-paper: Heltec Wireless Paper, the bare board seen from the display side.
-# Size from the datasheet's mechanical drawing (read from a scanned image): https://resource.heltec.cn/download/Wireless_Paper/Wireless-Paper.pdf
-# The PCB thickness isn't published; 1.0 mm is an estimate. The display stands 2.5 mm off the board, an estimate for
-# an e-paper panel on its frame: the published 10.0 mm takes in parts on the back and connectors; the other parts are built flat on the board.
-# The thickness isn't published: 10 mm follows the Vision Master E213, which uses the same 2.13" e-ink.
+# 72 x 30 from the datasheet drawing: https://resource.heltec.cn/download/Wireless_Paper/Wireless-Paper.pdf
+# The thickness isn't published. 6.1 is an estimate: the 0.9 panel (https://resource.heltec.cn/download/Wireless_Paper/E-Ink%20Datasheet/LCMEN2R13EFC1.pdf)
+# plus about 1 mm of frame, an estimated 1.0 board and the 3.2 USB-C on the back.
+# Back layout measured off Heltec's back photo (https://heltec.org/project/wireless-paper/); part heights are estimates.
 [size]
+fit_bbox = [505.33, 784.55, 1530.0, 1211.5]
 width_mm = 72.0
 height_mm = 30.0
-depth_mm = 3.5
+depth_mm = 6.1
 board_mm = 1.0
 scale_by = "width"
 covers = "bare PCB with its display, no headers or antenna"
@@ -16,7 +17,77 @@ confidence = "estimated"
 [[block]]
 name = "Display"
 bbox = [655.03, 816.15, 1412.63, 1176.25]
-h = 2.5
+h = 1.9
+
+[[solid]]
+name = "USBC"
+material = "metal"
+center_mm = [31.80, 10.20, -2.10]
+size_mm = [8.40, 8.40, 3.20]
+radius_mm = 0.5
+
+[[solid]]
+name = "Connector1"
+material = "jst"
+center_mm = [31.05, 20.70, -2.20]
+size_mm = [5.10, 7.20, 3.40]
+radius_mm = 0.3
+
+[[solid]]
+name = "Connector2"
+material = "jst"
+center_mm = [-26.10, 11.10, -1.50]
+size_mm = [6.00, 8.40, 2.00]
+
+[[solid]]
+name = "Chip1"
+material = "chip"
+center_mm = [-5.25, 10.95, -0.95]
+size_mm = [6.90, 6.90, 0.90]
+
+[[solid]]
+name = "Chip2"
+material = "chip"
+center_mm = [-4.20, 22.65, -0.95]
+size_mm = [4.80, 5.10, 0.90]
+
+[[solid]]
+name = "Chip3"
+material = "chip"
+center_mm = [16.35, 5.10, -0.95]
+size_mm = [4.50, 5.40, 0.90]
+
+[[solid]]
+name = "Chip4"
+material = "chip"
+center_mm = [-14.28, 17.79, -1.10]
+size_mm = [3.60, 3.78, 1.20]
+
+[[solid]]
+name = "ButtonPRG"
+material = "metal"
+center_mm = [5.91, 4.89, -1.50]
+size_mm = [2.82, 5.58, 2.00]
+
+[[solid]]
+name = "ButtonRST"
+material = "metal"
+center_mm = [2.16, 4.89, -1.50]
+size_mm = [2.88, 5.58, 2.00]
+
+[[solid]]
+name = "UFL"
+material = "brass"
+center_mm = [-25.92, 26.82, -1.13]
+size_mm = [2.40, 2.52, 1.26]
+shape = "cylinder"
+axis = "z"
+
+[materials]
+metal = { color = "#b9bcc0", roughness = 0.35, metallic = 1.0 }
+jst = { color = "#e6e1d0", roughness = 0.6 }
+chip = { color = "#1b1b1d", roughness = 0.6 }
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
 
 # The display's visible area, for the radio's live screen.
 [screen]

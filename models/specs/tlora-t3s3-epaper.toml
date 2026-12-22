@@ -1,6 +1,6 @@
 # tlora-t3s3-epaper: LILYGO T3-S3 E-Paper with its antenna, front view.
 # Size: https://wiki.lilygo.cc/products/t3-series/t3-s3-e-paper/
-# The board is 1.2 mm and the e-paper panel stands 2.5 mm off it, both estimates for a bare board with a panel on its frame. The published 15 mm takes in the parts on the back, which aren't built.
+# The board is 1.2 mm and the e-paper panel stands 2.5 mm off it, both estimates for a bare board with a panel on its frame. The published 15 mm takes in the parts on the back.
 [size]
 width_mm = 67
 height_mm = 36.8
@@ -12,6 +12,80 @@ covers = "board with 2.13 inch e-paper; the antenna is built round"
 source = "https://wiki.lilygo.cc/products/t3-series/t3-s3-e-paper/"
 confidence = "vendor"
 appendage = "none"
+# The PCB is black; the drawing's main color is the panel.
+body_color = "#1c1d1f"
+
+[materials]
+shield = { color = "#c6c7c4", roughness = 0.35, metallic = 1.0 }
+chip   = { color = "#141416", roughness = 0.5 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+jst    = { color = "#e8e4d6", roughness = 0.6 }
+
+# Component side (back), placed from LILYGO's straight-on board photo
+# (https://wiki.lilygo.cc/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-3.jpg). Positions
+# are scaled from the photo; part heights are estimates.
+[[block]]
+name = "MCU"
+bbox = [600.3, 961.5, 765.7, 1222.6]
+h = 2.4
+material = "shield"
+back = true
+
+[[block]]
+name = "LoRaShield"
+bbox = [935.8, 992.0, 1143.5, 1237.9]
+h = 2.4
+material = "shield"
+back = true
+
+[[block]]
+name = "RSTButton"
+bbox = [1167.0, 1264.5, 1208.0, 1306.3]
+h = 2
+material = "shield"
+back = true
+
+[[block]]
+name = "BootButton"
+bbox = [1258.5, 1213.8, 1301.9, 1275.9]
+h = 2
+material = "shield"
+back = true
+
+[[block]]
+name = "PowerSwitch"
+bbox = [1310.1, 1251.8, 1422.7, 1306.3]
+h = 3
+material = "chip"
+back = true
+
+[[block]]
+name = "BatteryJST"
+bbox = [1398.1, 1125.0, 1518.9, 1248.0]
+h = 5
+material = "jst"
+back = true
+
+[[block]]
+name = "Qwiic"
+bbox = [1489.6, 896.9, 1551.8, 1008.4]
+h = 2.9
+material = "jst"
+back = true
+
+[[block]]
+name = "SMABody"
+bbox = [1272.5, 890.6, 1372.3, 1009.7]
+h = 6.3
+material = "brass"
+back = true
+
+[[block]]
+name = "UFL"
+bbox = [1190.4, 880.4, 1225.6, 918.4]
+h = 1.2
+material = "brass"
+back = true
 
 [[antenna]]
 name = "Antenna"

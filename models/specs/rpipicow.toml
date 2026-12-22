@@ -1,0 +1,53 @@
+# rpipicow: Raspberry Pi Pico W, front view, USB to the right.
+# Board 51 x 21 mm, 1 mm thick: https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf
+# Component heights are from the Pico W STEP, measured only (USB 2.7 above the board, BOOTSEL 2.5,
+# radio can 1.7, RP2040 0.9): https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008318-DS-1-PicoW-step.zip
+
+[size]
+width_mm = 51.0
+height_mm = 21.0
+depth_mm = 3.7
+board_mm = 1.0
+scale_by = "width"
+fit_bbox = [316.8, 699.1, 1728, 1283.1]
+appendage = "none"
+covers = "board; the USB socket overhangs it by 1.35 mm"
+source = "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf"
+confidence = "vendor"
+
+[materials]
+port   = { color = "#1d1d1f", roughness = 0.6 }
+screw  = { color = "#141414", roughness = 0.5 }
+button = { color = "#2a2a2a", roughness = 0.6 }
+metal  = { color = "#c8c8c8", roughness = 0.35, metallic = 1.0 }
+brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+white  = { color = "#e6e2d6", roughness = 0.6 }
+fr4    = { color = "#56604a", roughness = 0.7 }
+pcb    = { color = "#1f1f20", roughness = 0.6 }
+
+[[block]]
+name = "USB"
+bbox = [1616, 885, 1770, 1096]
+h = 2.7
+side_color = "#cbcccb"
+
+[[block]]
+name = "BOOTSEL"
+bbox = [1342, 849, 1461, 943]
+h = 2.5
+radius_mm = 0.4
+side_color = "#cbcccb"
+
+[[block]]
+name = "RP2040"
+bbox = [977, 896, 1164, 1086]
+h = 0.9
+side_color = "#2b2b2b"
+
+[[block]]
+name = "Radio"
+bbox = [562, 843, 814, 1139]
+h = 1.7
+radius_mm = 0.5
+side_color = "#cbcccb"
+

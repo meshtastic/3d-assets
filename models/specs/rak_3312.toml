@@ -19,6 +19,9 @@ confidence = "vendor"
 
 [materials]
 shield = { color = "#c4c6c8", roughness = 0.35, metallic = 1.0 }
+connector = { color = "#202121", roughness = 0.6 }
+gold      = { color = "#dfac52", roughness = 0.3, metallic = 1.0 }
+hole      = { color = "#ededed", roughness = 0.5 }
 
 # Heights above the base board, read off the RAK19007 side view (about 10.2 px/mm): USB-C 3.3,
 # battery JST 6.0, solar JST 4.6, reset switch 1.8.
@@ -49,28 +52,35 @@ bbox = [417.1, 156.5, 463.8, 179.3]
 h = 1.2
 
 # RAK3312 core: its black board spans the full width between the silkscreen line at y 245.6 and
-# the edge at y 542.9 (20.2 mm), on the WisBlock connector with an estimated 1.5 mm gap. The
-# RAK3112 module on it (22.5 x 14.6 mm in the drawing): PCB 0.8 and shield 1.2 mm, estimated so
-# that the core comes to RAK's 4.5 mm.
+# the edge at y 542.9 (20.2 mm). Its PCB is 1.0 mm on the connector; the RAK3112 module on it
+# (22.5 x 14.6 mm in the drawing): PCB 0.8 and shield 1.2 mm, estimated.
+# The core's board-to-board connector, 1.8 mm tall as RAK's RAK4631 core CAD shows for the same
+# WisBlock connector (see rak4631.toml), placed as on that core.
+[[block]]
+name = "CoreConnector"
+bbox = [686.4, 320.0, 712.9, 468.0]
+h = 1.8
+material = "connector"
+
 [[block]]
 name = "CoreBoard"
 bbox = [285.0, 245.6, 726.1, 542.9]
-base_mm = 1.5
-h = 2.5
+base_mm = 1.8
+h = 2.8
 side_color = "#212121"
 
 [[block]]
 name = "CorePCB"
 bbox = [343.9, 285.5, 675.1, 500.9]
-base_mm = 2.5
-h = 3.3
+base_mm = 2.8
+h = 3.6
 side_color = "#206648"
 
 [[block]]
 name = "CoreShield"
 bbox = [354.8, 294.4, 663.6, 488.7]
-base_mm = 3.3
-h = 4.5
+base_mm = 3.6
+h = 4.8
 material = "shield"
 
 # WisBlock sensor slot receptacles, about 1 mm (typical).
@@ -95,3 +105,76 @@ h = 1.0
 name = "SmallConnector"
 bbox = [487.5, 752.1, 519.1, 811.2]
 h = 2.9
+
+# Under the RAK19007, as on the rak4631 (RAK19007 bottom view): slot D's connector across the
+# middle and slot C's along the left edge, about 0.9 mm tall (side view), and the four plated
+# mounting holes as gold pads (5.0 mm, hole 2.7 mm).
+[[solid]]
+name = "SlotD"
+material = "connector"
+center_mm = [1.75, 35.6, -0.95]
+size_mm = [7.2, 2.0, 0.9]
+radius_mm = 0.2
+
+[[solid]]
+name = "SlotC"
+material = "connector"
+center_mm = [-12.65, 20.6, -0.95]
+size_mm = [1.95, 7.2, 0.9]
+radius_mm = 0.2
+
+[[solid]]
+name = "PadUpperLeft"
+material = "gold"
+center_mm = [-10.79, 56.0, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleUpperLeft"
+material = "hole"
+center_mm = [-10.79, 56.0, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35
+
+[[solid]]
+name = "PadUpperRight"
+material = "gold"
+center_mm = [10.93, 56.0, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleUpperRight"
+material = "hole"
+center_mm = [10.93, 56.0, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35
+
+[[solid]]
+name = "PadLowerLeft"
+material = "gold"
+center_mm = [-10.93, 4.19, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleLowerLeft"
+material = "hole"
+center_mm = [-10.93, 4.19, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35
+
+[[solid]]
+name = "PadLowerRight"
+material = "gold"
+center_mm = [12.59, 2.46, -0.55]
+size_mm = [4.8, 4.8, 0.1]
+radius_mm = 2.4
+
+[[solid]]
+name = "HoleLowerRight"
+material = "hole"
+center_mm = [12.59, 2.46, -0.62]
+size_mm = [2.7, 2.7, 0.06]
+radius_mm = 1.35

@@ -1,12 +1,14 @@
 # heltec-mesh-node-t114: Heltec Mesh Node T114, the bare board seen from the display side.
-# Size from the datasheet's mechanical drawing (read from a scanned image): https://resource.heltec.cn/download/Mesh_Node_T114/Datasheet.pdf
-# The PCB thickness isn't published; 1.0 mm is an estimate. The display stands 3.0 mm off the board, an estimate for
-# a small OLED or TFT module on its spacer: the published 9.68 mm takes in parts on the back and connectors; the other parts are built flat on the board.
+# Size and heights from the datasheet drawing: https://resource.heltec.cn/download/Mesh_Node_T114/Datasheet.pdf
+# Board 1.6, frame top 6.21 from the back of the board, 9.68 with the back connectors (read off the side views).
+# Back layout measured off Heltec's back photo (https://heltec.org/project/mesh-node-t114/); chip heights are estimates.
+# The drawing is the datasheet's view turned half around, USB-C at the right.
 [size]
+fit_bbox = [502.65, 765.65, 1465.6, 1199.08]
 width_mm = 50.8
 height_mm = 22.86
-depth_mm = 4.0
-board_mm = 1.0
+depth_mm = 9.68
+board_mm = 1.6
 scale_by = "width"
 covers = "bare PCB with its display, no headers or antenna"
 source = "https://resource.heltec.cn/download/Mesh_Node_T114/Datasheet.pdf"
@@ -15,7 +17,73 @@ confidence = "vendor"
 [[block]]
 name = "Display"
 bbox = [790.95, 817.15, 1313.35, 1147.45]
-h = 3.0
+h = 4.61
+
+[[block]]
+name = "Frame"
+bbox = [603.0, 771.0, 1345.0, 1194.0]
+h = 4.6
+side_color = "#cbcbcb"
+base_mm = 2.1
+
+[[block]]
+name = "USBC"
+bbox = [1364.0, 897.0, 1501.0, 1070.0]
+h = 3.3
+material = "metal"
+
+[[block]]
+name = "ButtonUser"
+bbox = [1405.0, 796.0, 1451.0, 861.0]
+h = 2.65
+material = "jst"
+radius_mm = 0.8
+
+[[block]]
+name = "ButtonReset"
+bbox = [1405.0, 1110.0, 1451.0, 1176.0]
+h = 2.65
+material = "jst"
+radius_mm = 0.8
+
+[[solid]]
+name = "Connector1"
+material = "jst"
+center_mm = [16.18, 6.18, -2.54]
+size_mm = [5.42, 5.86, 3.47]
+radius_mm = 0.3
+
+[[solid]]
+name = "Connector2"
+material = "jst"
+center_mm = [16.18, 16.59, -2.54]
+size_mm = [5.42, 5.86, 3.47]
+radius_mm = 0.3
+
+[[solid]]
+name = "Connector3"
+material = "jst"
+center_mm = [-21.89, 10.85, -2.54]
+size_mm = [3.90, 15.18, 3.47]
+radius_mm = 0.3
+
+[[solid]]
+name = "Chip1"
+material = "chip"
+center_mm = [3.71, 12.26, -1.30]
+size_mm = [3.04, 4.99, 1.00]
+
+[[solid]]
+name = "Chip2"
+material = "chip"
+center_mm = [3.06, 16.81, -1.40]
+size_mm = [4.34, 4.56, 1.20]
+
+[materials]
+metal = { color = "#b9bcc0", roughness = 0.35, metallic = 1.0 }
+jst = { color = "#e6e1d0", roughness = 0.6 }
+chip = { color = "#1b1b1d", roughness = 0.6 }
+brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
 
 # The display's visible area, for the radio's live screen.
 [screen]

@@ -11,6 +11,36 @@ confidence = "vendor"
 edge_radius_mm = 2.0
 front_edge_radius_mm = 2.0
 
+# USB-C in the middle of the top edge and the round power button on the back, placed from the datasheet's
+# edge view and component render (pages 5 and 9 of the PDF above).
+[[solid]]
+name = "USBC"
+material = "port"
+center_mm = [0, 83.3, 0]
+size_mm = [9.0, 0.4, 3.2]
+radius_mm = 1.6
+
+[[solid]]
+name = "PowerRing"
+material = "ring"
+shape = "cylinder"
+axis = "z"
+center_mm = [-10.6, 58.8, -4.8]
+size_mm = [15.4, 15.4, 0.2]
+
+[[solid]]
+name = "PowerButton"
+material = "cap"
+shape = "cylinder"
+axis = "z"
+center_mm = [-10.6, 58.8, -4.88]
+size_mm = [14.4, 14.4, 0.2]
+
+[materials]
+port = { color = "#1d1d1f", roughness = 0.6 }
+ring = { color = "#77787a", roughness = 0.5 }
+cap = { color = "#a5a6a0", roughness = 0.5 }
+
 # The display's visible area, for the radio's live screen.
 [screen]
 bbox = [117.48, 96.11, 295.18, 186.45]
