@@ -70,8 +70,8 @@ name = "TopButton"
 shape = "cylinder"
 axis = "y"
 material = "button"
-center_mm = [0.8, 67.2, 5.9]
-size_mm = [5.5, 1.2, 5.5]
+center_mm = [0.8, 66.1, 5.9]
+size_mm = [5.5, 3.4, 5.5]
 
 # Back: the pinout label, two M3 inserts, the window and a screw.
 [[solid]]

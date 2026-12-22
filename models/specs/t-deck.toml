@@ -127,8 +127,8 @@ radius_mm = 1.6
 [[solid]]
 name = "SpeakerHole1"
 material = "port"
-center_mm = [-18.9, -0.05, 3]
-size_mm = [1.8, 0.4, 1.8]
+center_mm = [-18.9, 0.6, 3]
+size_mm = [1.8, 0.5, 1.8]
 radius_mm = 0.9
 
 [[solid]]
@@ -162,8 +162,8 @@ radius_mm = 0.9
 [[solid]]
 name = "SpeakerHole6"
 material = "port"
-center_mm = [18.9, -0.05, 3]
-size_mm = [1.8, 0.4, 1.8]
+center_mm = [18.9, 0.6, 3]
+size_mm = [1.8, 0.5, 1.8]
 radius_mm = 0.9
 
 # Sides: the power switch (right) and reset (left), estimated from LILYGO's board photo
