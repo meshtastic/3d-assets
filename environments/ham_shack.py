@@ -924,7 +924,7 @@ def build_soldering_bench():
     for name, x, d, yaw in (
         ("heltec_v4.usdz", -0.92, 0.47, 0.35),
         ("rak4631.usdz", -0.66, 0.5, -0.2),
-        ("wio-tracker-wm1110.usdz", -0.44, 0.42, 0.9),
+        ("heltec-vision-master-e213.usdz", -0.44, 0.42, 0.9),
         ("tbeam-s3-core.usdz", -0.2, 0.5, 1.45),
         ("tlora-t3s3-v1.usdz", -0.05, 0.36, -1.2),
         ("heltec-wireless-tracker.usdz", 0.1, 0.52, 0.12),
