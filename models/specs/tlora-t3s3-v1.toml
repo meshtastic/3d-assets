@@ -135,3 +135,17 @@ h = 3.0
 bbox = [768.07, 1115.45, 1059.18, 1272.19]
 # Panel: firmware variants/esp32s3/tlora_t3s3_v1 (USE_SSD1306). Pixel color isn't published; white in LILYGO's wiki photos (https://wiki.lilygo.cc/products/t3-series/t3-s3/) and one video (https://youtu.be/UYlA_hc73ZA?t=132).
 panel = "oled"
+
+# The charge LED by the TF socket (LED_G in the V1.3 DXF, red on the charger's CHRG output):
+# https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/HEAD/schematic/T3_S3_V1.3.pdf
+# The blue charge-done LED beside it has no name in the LED set; the green user LED (IO37) is
+# under the OLED.
+[[erase]]
+bbox = [1331.5, 1045.0, 1362.5, 1056.5]
+
+[[solid]]
+name = "LedCharge"
+material = "ledred"
+center_mm = [27.39, 28.66]
+size_mm = [1.6, 0.8, 0.5]
+confidence = "cad"
