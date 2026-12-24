@@ -92,3 +92,14 @@ bbox = [790.91, 817.13, 1313.38, 1147.49]
 # Backlight: "1 White LED", https://resource.heltec.cn/download/Mesh_Node_T114/1.14inch%20LH114T-IF03%20VER%20C.pdf
 panel = "tft"
 light = "#ffffff"
+
+# The green LED shows through the frame left of USB-C, seen lit in the pin map's front photo:
+# https://resource.heltec.cn/download/Mesh_Node_T114/Mesh_node_t114_Pin_Map.png
+# Color: https://resource.heltec.cn/download/Mesh_Node_T114/schematic/MeshNode-T114_V2.1.pdf
+[[solid]]
+name = "LedPower"
+material = "ledgreen"
+center_mm = [19.75, 17.46]
+size_mm = [1.6, 1.6, 0.2]
+radius_mm = 0.8
+confidence = "estimated from photos"

@@ -232,3 +232,21 @@ bbox = [11.23, 65.28, 41.09, 94.37]
 # Panel and frontlight: firmware variants/nrf52840/ELECROW-ThinkNode-M1 (dimmable frontlight). The light's color isn't published; cool white in one video (https://www.youtube.com/watch?v=d_PMIy_AvQc at 1:30), the hex by eye.
 panel = "eink"
 light = "#cfe2fa"
+
+# The ends of the dot strip: 3, product status (red), and 9, GPS/LoRa status (blue), in the parts
+# diagram of https://elecrow.com/download/product/CIL12901M/ThinkNode-M1_User_Manual.pdf
+[[solid]]
+name = "LedPower"
+material = "ledred"
+center_mm = [-8.06, 11.14]
+size_mm = [1.7, 1.7, 0.2]
+radius_mm = 0.85
+confidence = "vendor"
+
+[[solid]]
+name = "LedNotification"
+material = "ledblue"
+center_mm = [9.36, 11.14]
+size_mm = [1.7, 1.7, 0.2]
+radius_mm = 0.85
+confidence = "vendor"

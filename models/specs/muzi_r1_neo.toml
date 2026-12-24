@@ -149,6 +149,7 @@ material = "rubber"
 
 # Top: the one button, a white soft-touch stadium 14.2 x 6.5 mm that lights up as the status LED.
 # It sits about mid-depth and runs a little over the top bevel, so it shows from the front.
+# LedPower is its lit face; green and blue share it, so it is white, as the button looks unlit.
 [[solid]]
 name = "Button"
 material = "button"
@@ -1451,3 +1452,11 @@ material = "case"
 center_mm = [0.02, 50.50, 5.49]
 size_mm = [25.04, 0.70, 7.50]
 rotate_deg = [-30.4, 0.0, 0.0]
+
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [-4.5, 63.9, 0.2]
+size_mm = [13.4, 0.2, 5.7]
+radius_mm = 2.85
+confidence = "estimated from photos"

@@ -71,7 +71,14 @@ FLAT_MM = 0.005          # how far a dropped vertex may sit off the line between
 SLIVER_MM = 0.03         # color regions narrower than this are gaps between drawn shapes
 LINE_MM = 0.3            # width of a drawn outline
 STUB_MM = 0.6            # loose bits of outline narrower than this are what a cut left behind
-OWN_PARTS = re.compile("Screen|Display|.*Button.*")  # parts apps look up by name, so never merged
+# Parts apps look up by name, so never merged.
+OWN_PARTS = re.compile("Screen|Display|.*Button.*|Led(Power|Pairing|Lora|Notification|Charge|Battery[1-4])")
+# Status LEDs as they look unlit; a spec's [materials] can override one.
+LED_MATERIALS = {
+    name: {"color": color, "roughness": 0.3, "metallic": 0.0}
+    for name, color in (("ledred", "#b4443c"), ("ledorange", "#d08a3a"), ("ledyellow", "#cdb84a"),
+                        ("ledgreen", "#56995f"), ("ledblue", "#4672b8"), ("ledwhite", "#e9e6d6"))
+}
 
 
 # --- SVG reading --------------------------------------------------------------
@@ -634,6 +641,15 @@ def build(spec, svg_path):
     stray = [e for e in elements if not e.poly.intersects(keep)]
     elements = [e for e in elements if e.poly.intersects(keep)]
 
+    # Drawn shapes to leave out, such as LEDs the drawing puts in the wrong place.
+    for gone in spec.get("erase", []):
+        x0, y0, x1, y1 = gone["bbox"]
+        inside = [e for e in elements
+                  if e.bbox[0] >= x0 and e.bbox[1] >= y0 and e.bbox[2] <= x1 and e.bbox[3] <= y1]
+        if not inside:
+            sys.exit(f"{svg_path}: [[erase]] bbox {gone['bbox']} holds no shape")
+        elements = [e for e in elements if e not in inside]
+
     # Region the real dimensions refer to.
     fit = size.get("fit", "drawn")
     if fit == "drawn":
@@ -693,7 +709,7 @@ def build(spec, svg_path):
         else:
             sys.exit(f"unknown appendage '{appendage}'")
 
-    materials = {k: dict(v) for k, v in spec.get("materials", {}).items()}
+    materials = {k: dict(v) for k, v in {**LED_MATERIALS, **spec.get("materials", {})}.items()}
 
     def material_for(name_or_auto, e=None):
         if name_or_auto in (None, "auto"):
@@ -1079,6 +1095,12 @@ def build(spec, svg_path):
     # Parts placed by measurement rather than read off the drawing: ports,
     # buttons and screws on any face, stands. In mm, in the model's frame.
     for sd in spec.get("solid", []):
+        if len(sd["center_mm"]) == 2:  # seated on whatever is frontmost there
+            x, y = sd["center_mm"]
+            z = front_over(parts, x, y)[0]
+            if z is None:
+                sys.exit(f"{svg_path}: {sd['name']} at {x}, {y} isn't over the model")
+            sd = {**sd, "center_mm": [x, y, z + sd["size_mm"][2] / 2]}
         add(sd["name"], [solid_mesh(sd, depth)], material_for(sd["material"]))
 
     # The display's visible area as its own part named Screen, so apps can find it and show the

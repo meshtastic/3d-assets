@@ -261,3 +261,21 @@ name = "LoRaFPC"
 polygon = [[1510, 366], [1660, 366], [1660, 1319], [1620, 1319], [1620, 1268], [1575, 1268], [1575, 1319], [1510, 1319]]
 depth_mm = 0.3
 edge_radius_mm = 0.1
+
+# LEDs: the Wio board's D1 (CAD), green on GPIO48 in its schematic, and the XIAO's charge LED,
+# left of USB-C on the face the Wio board covers, red in Seeed's diagram:
+# https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf
+# https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/front-indication.png
+[[solid]]
+name = "LedPower"
+material = "ledgreen"
+center_mm = [-4.31, 13.32, 1.05]
+size_mm = [1.6, 0.8, 1.1]
+confidence = "cad"
+
+[[solid]]
+name = "LedCharge"
+material = "ledred"
+center_mm = [-5.08, 17.59, -3.7]
+size_mm = [1.0, 0.5, 0.6]
+confidence = "estimated from photos"

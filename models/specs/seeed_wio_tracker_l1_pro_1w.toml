@@ -118,7 +118,8 @@ size_mm = [1.2, 4.4, 4.4]
 radius_mm = 0.6
 
 # Left side, below the bezel: USB-C (the case opening is 9.5 x 3.8) and three 2 mm holes for the
-# light pipes and the charge LED.
+# light pipes and the charge LED. The top one is the mesh LED, yellow in Seeed's block diagram:
+# https://files.seeedstudio.com/wiki/1W/wio-tracker-l1-pro-1w-system-block-diagram.png
 [[solid]]
 name = "USBC"
 material = "port"
@@ -127,8 +128,8 @@ size_mm = [0.4, 8.9, 3.2]
 radius_mm = 1.6
 
 [[solid]]
-name = "SideHole1"
-material = "hole"
+name = "LedPower"
+material = "ledyellow"
 center_mm = [-27.05, 29.0, 4.8]
 size_mm = [0.3, 2.0, 2.0]
 radius_mm = 1.0
