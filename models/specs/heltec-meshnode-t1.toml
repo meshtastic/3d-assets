@@ -55,7 +55,7 @@ light = "#ffffff"
 [[solid]]
 name = "LedPower"
 material = "ledwhite"
-center_mm = [-14.6, 83.2]
+center_mm = [-14.6, 82.0]
 size_mm = [1.5, 1.5, 0.2]
 radius_mm = 0.75
 confidence = "estimated from photos"
