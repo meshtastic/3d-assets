@@ -50,3 +50,23 @@ metal = { color = "#b9bcc0", roughness = 0.35, metallic = 1.0 }
 jst = { color = "#e6e1d0", roughness = 0.6 }
 chip = { color = "#1b1b1d", roughness = 0.6 }
 brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
+
+# The two LEDs as drawn, matching Heltec's board photo (https://heltec.org/project/wireless-stick-lite-v3/);
+# LED1 is orange on CHRG, the other white:
+# https://resource.heltec.cn/download/Wireless_Stick_Lite_V3/HTIT-WSL_V3_Schematic_Diagram.pdf
+[[erase]]
+bbox = [110.0, 176.0, 124.0, 200.0]
+
+[[solid]]
+name = "LedCharge"
+material = "ledorange"
+center_mm = [-18.47, 6.96, 1.1]
+size_mm = [1.07, 0.75, 0.6]
+confidence = "estimated from photos"
+
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [-18.47, 5.82, 1.1]
+size_mm = [1.07, 0.75, 0.6]
+confidence = "estimated from photos"

@@ -48,3 +48,14 @@ bbox = [117.48, 96.11, 295.18, 186.45]
 # Backlight: "1 White LED", https://resource.heltec.cn/download/Mesh_Node_T1/Datasheet/Mesh-Node-T1.pdf (3.5 Display)
 panel = "tft"
 light = "#ffffff"
+
+# The light window the datasheet's component drawing labels "LED", above the screen. Its white LED
+# is the function LED (the red charge LED is listed with no window of its own):
+# https://resource.heltec.cn/download/Mesh_Node_T1/Datasheet/Mesh-Node-T1.pdf
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [-14.6, 83.2]
+size_mm = [1.5, 1.5, 0.2]
+radius_mm = 0.75
+confidence = "estimated from photos"

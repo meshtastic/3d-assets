@@ -755,3 +755,13 @@ material = "hole"
 center_mm = [18.7, 14.99, 0.83]
 size_mm = [2.15, 2.15, 0.06]
 radius_mm = 1.075
+
+# The charge LED, between the BAT and CHG silkscreen, red in muzi's user guide
+# (https://muzi.works/pages/base-system-user-guide); its place is one of the three LEDs in the CAD
+# above. No source says which of the other two is green and which blue.
+[[solid]]
+name = "LedCharge"
+material = "ledred"
+center_mm = [-20.0, 9.47, 1.08]
+size_mm = [0.5, 1.0, 0.5]
+confidence = "cad"

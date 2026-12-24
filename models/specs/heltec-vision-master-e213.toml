@@ -126,3 +126,19 @@ brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
 bbox = [627.77, 840.45, 1385.94, 1201.53]
 # Panel: firmware variants/esp32s3/heltec_vision_master_e213.
 panel = "eink"
+
+# LEDs on the component side, from the CAD above (LED2, LED3); LED2 is white on GPIO45 and LED3
+# orange on the charger: https://resource.heltec.cn/download/HT-VME213/HT-VME213_Schematic_Diagram_V1.0.pdf
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [31.84, 9.05, -1.21]
+size_mm = [0.82, 1.6, 0.82]
+confidence = "cad"
+
+[[solid]]
+name = "LedCharge"
+material = "ledorange"
+center_mm = [31.84, 6.5, -1.21]
+size_mm = [0.82, 1.6, 0.82]
+confidence = "cad"

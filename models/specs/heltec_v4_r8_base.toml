@@ -163,3 +163,18 @@ bbox = [446.0, 405.0, 749.0, 617.0]
 # blue as on the V4.
 panel = "oled"
 light = "#4da6ff"
+
+# LEDs: colors and order from the datasheet's component figure (page 6); places are the V4's.
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [-17.22, 5.49, 1.1]
+size_mm = [1.6, 0.8, 0.6]
+confidence = "vendor"
+
+[[solid]]
+name = "LedCharge"
+material = "ledorange"
+center_mm = [-17.22, 4.1, 1.1]
+size_mm = [1.6, 0.8, 0.6]
+confidence = "vendor"

@@ -50,3 +50,16 @@ brass = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
 bbox = [681.55, 874.06, 1067.29, 1084.28]
 # Panel: firmware variants/esp32s3/heltec_wireless_tracker (ST7735, TFT_BL).
 panel = "tft"
+
+# The white LED by RST, drawn where Heltec's photo shows it:
+# https://heltec.org/project/wireless-tracker/
+# The second LED by USER is left as drawn: no source gives its color.
+[[erase]]
+bbox = [619.0, 1067.5, 641.0, 1084.0]
+
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [-22.24, 8.24, 0.8]
+size_mm = [1.21, 0.89, 0.6]
+confidence = "estimated from photos"

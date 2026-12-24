@@ -255,3 +255,19 @@ name = "LoRaFPC"
 polygon = [[1303, 303], [1468, 303], [1468, 1350], [1410, 1350], [1410, 1300], [1362, 1300], [1362, 1350], [1303, 1350]]
 depth_mm = 0.3
 edge_radius_mm = 0.1
+
+# LEDs from the XIAO's CAD above ("USR", the three-color user LED, and "LED", the charge LED,
+# red): https://wiki.seeedstudio.com/XIAO_BLE/
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [5.7, 18.17, 0.75]
+size_mm = [1.0, 1.0, 0.3]
+confidence = "cad"
+
+[[solid]]
+name = "LedCharge"
+material = "ledred"
+center_mm = [5.7, 20.33, 0.75]
+size_mm = [1.27, 0.64, 0.3]
+confidence = "cad"
