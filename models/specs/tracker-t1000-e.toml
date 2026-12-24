@@ -95,3 +95,12 @@ center_mm = [12.9, 44.9, -3.45]
 size_mm = [1.4, 1.4, 0.3]
 radius_mm = 0.7
 confidence = "estimated from photos"
+
+# The LED under the drawing's light window; green per https://wiki.seeedstudio.com/sensecap_t1000_e/
+[[solid]]
+name = "LedPower"
+material = "ledgreen"
+center_mm = [0, 48.32]
+size_mm = [5.86, 5.86, 0.2]
+radius_mm = 2.93
+confidence = "vendor"

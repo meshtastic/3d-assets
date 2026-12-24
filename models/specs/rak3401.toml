@@ -198,3 +198,27 @@ material = "hole"
 center_mm = [12.59, 22.9, -0.62]
 size_mm = [2.7, 2.7, 0.06]
 radius_mm = 1.35
+
+# LEDs: the drawing's D6, D5 and D1 on the RAK19007 base. D1 is the red charger LED; D5 and D6 are
+# green and blue in the order RAK's staff list them:
+# https://forum.rakwireless.com/t/is-there-a-bom-for-the-rak19007-available/16687
+[[solid]]
+name = "LedNotification"
+material = "ledblue"
+center_mm = [-12.69, 79.85]
+size_mm = [1.6, 0.6, 0.4]
+confidence = "vendor"
+
+[[solid]]
+name = "LedPower"
+material = "ledgreen"
+center_mm = [-9.13, 79.85]
+size_mm = [1.6, 0.6, 0.4]
+confidence = "vendor"
+
+[[solid]]
+name = "LedCharge"
+material = "ledred"
+center_mm = [12.79, 79.85]
+size_mm = [1.6, 0.6, 0.4]
+confidence = "vendor"

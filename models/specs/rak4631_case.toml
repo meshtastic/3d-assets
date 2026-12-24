@@ -76,6 +76,9 @@ size_mm = [0.4, 2.8, 2.8]
 radius_mm = 1.4
 
 # Bottom: USB-C, three light holes to its left and one to its right (as seen from the front).
+# Colors: https://core-electronics.com.au/media/erp/files/b7/quick-start-guide-wismesh-pocket-v2-b77a34cd.pdf
+# Which hole is which is estimated from the LEDs' places on RAK's render of the RAK19026 base:
+# https://raw.githubusercontent.com/RAKWireless/rakwireless-docs/master/docs/.vuepress/public/assets/images/meshtastic/rak19026-buttons.png
 [[solid]]
 name = "USBC"
 material = "port"
@@ -84,15 +87,15 @@ size_mm = [8.9, 0.4, 3.2]
 radius_mm = 1.6
 
 [[solid]]
-name = "BottomHole1"
-material = "port"
+name = "LedNotification"
+material = "ledblue"
 center_mm = [-12.0, -0.1, 4.0]
 size_mm = [1.6, 0.4, 1.6]
 radius_mm = 0.8
 
 [[solid]]
-name = "BottomHole2"
-material = "port"
+name = "LedPower"
+material = "ledgreen"
 center_mm = [-8.3, -0.1, 4.0]
 size_mm = [1.6, 0.4, 1.6]
 radius_mm = 0.8
@@ -105,8 +108,8 @@ size_mm = [2.5, 0.4, 2.5]
 radius_mm = 1.25
 
 [[solid]]
-name = "BottomHole4"
-material = "port"
+name = "LedCharge"
+material = "ledred"
 center_mm = [14.0, -0.1, 4.0]
 size_mm = [1.6, 0.4, 1.6]
 radius_mm = 0.8

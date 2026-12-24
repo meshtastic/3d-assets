@@ -32,7 +32,7 @@ copyright notice is written into every file's layer metadata, and the GLB
 carries it in `asset.extras`. The license is in [LICENSE-models.md](LICENSE-models.md).
 
 Every mesh is a draw call, so parts that share a material are joined into one mesh named
-`Part_<material>`. `Screen`, `Display` and any part with `Button` in its name stay separate, because
+`Part_<material>`. `Screen`, `Display`, the status LEDs and any part with `Button` in its name stay separate, because
 apps look them up by name, and so does every part of a model with a `[face]`. Faces hidden between
 raised regions or under them are left out, and straight edges carry no extra points.
 
@@ -184,6 +184,18 @@ For a hand-tuned model, set `auto = false` and describe the parts with
 `[[part]]` rules (match an SVG class and place it as body or a raised layer),
 `[[lathe]]` (round parts such as antennas) and `[[box]]` (simple blocks such as
 buttons). Coordinates are SVG units. See `specs/rak_wismesh_pocket.toml`.
+
+A `center_mm` of only `[x, y]` seats the block on whatever is frontmost there, and
+`[[erase]]` with a `bbox` drops the drawn shapes wholly inside it, such as LEDs the
+drawing puts in the wrong place.
+
+### Status LEDs
+
+Apps find LEDs by name: `LedPower`, `LedPairing`, `LedLora`, `LedNotification` (the
+firmware's roles), `LedCharge` (a hardware charge LED) and `LedBattery1` to
+`LedBattery4`. One light shared by several roles takes one name. The material gives the
+unlit color (`ledred`, `ledorange`, `ledyellow`, `ledgreen`, `ledblue`, `ledwhite`; built
+into `svg2usdz.py`) and has no emission. A board with no sourced LED position has none.
 
 ## Checks
 

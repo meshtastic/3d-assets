@@ -96,3 +96,13 @@ center_mm = [12.9, 9.2, -4.15]
 size_mm = [0.9, 2.9, 0.2]
 radius_mm = 0.45
 confidence = "estimated from photos"
+
+# The one RGB light above the button, labeled "LED" in Seeed's hardware diagram:
+# https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/HardwareDiagramBu.png
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [0.38, 70.31]
+size_mm = [3.3, 3.3, 0.2]
+radius_mm = 1.65
+confidence = "vendor"

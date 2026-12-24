@@ -124,3 +124,26 @@ size_mm = [4.20, 4.20, 0.20]
 [screen]
 bbox = [571, 643, 652, 707]
 panel = "oled"
+
+# The RGB light (WS2812C on GPIO2, the slot under the screen) and the "status LED" beside the
+# Grove socket, green for power (red in boot mode): https://docs.m5stack.com/en/unit/Unit_C6L and
+# https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1185/SCH_Unit_C6L_SCH_B0.4.1_20250827_2025_09_02_15_04_22.pdf
+[[erase]]
+bbox = [583.5, 754.0, 638.0, 760.0]
+
+[[erase]]
+bbox = [661.0, 869.5, 670.0, 897.0]
+
+[[solid]]
+name = "LedNotification"
+material = "ledwhite"
+center_mm = [-0.14, 22.03, 4.25]
+size_mm = [8.8, 0.8, 0.2]
+confidence = "vendor"
+
+[[solid]]
+name = "LedPower"
+material = "ledgreen"
+center_mm = [8.92, 2.18, 4.25]
+size_mm = [1.3, 4.3, 0.2]
+confidence = "vendor"

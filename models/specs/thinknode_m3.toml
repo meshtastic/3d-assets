@@ -97,3 +97,13 @@ center_mm = [3.6, 24.5, -5.2]
 size_mm = [1.6, 1.6, 0.1]
 radius_mm = 0.8
 confidence = "estimated from photos"
+
+# The one indicator light, shared by red, green and blue, as the manual's "Device Part" drawing
+# labels it: https://www.elecrow.com/download/product/ILO13903D/ThinkNode_M3_User_Manual.pdf
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [0.22, 57.48]
+size_mm = [2.3, 2.3, 0.2]
+radius_mm = 1.15
+confidence = "vendor"

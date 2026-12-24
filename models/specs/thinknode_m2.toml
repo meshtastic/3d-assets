@@ -59,9 +59,11 @@ name = "LEDs"
 class = "led"
 z = 1.6
 
+# The product status LED, red: https://elecrow.com/download/product/CIL13002M/ThinkNode-M2_User_Manual.pdf
 [[part]]
-name = "LEDRed"
+name = "LedPower"
 class = "led-red"
+material = "ledred"
 z = 1.6
 
 [[part]]

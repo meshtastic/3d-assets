@@ -261,3 +261,13 @@ name = "LoRaFPC"
 polygon = [[1510, 366], [1660, 366], [1660, 1319], [1620, 1319], [1620, 1268], [1575, 1268], [1575, 1319], [1510, 1319]]
 depth_mm = 0.3
 edge_radius_mm = 0.1
+
+# The Wio board's D1 (CAD), green on GPIO48 in its schematic. The XIAO's charge LED is covered by
+# the Wio board, so it is left out.
+# https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf
+[[solid]]
+name = "LedPower"
+material = "ledgreen"
+center_mm = [-4.31, 13.32, 1.05]
+size_mm = [1.6, 0.8, 1.1]
+confidence = "cad"

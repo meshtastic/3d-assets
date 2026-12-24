@@ -92,3 +92,16 @@ mark = { color = "#8a8b8d", roughness = 0.6 }
 bbox = [439.49, 398.62, 764.36, 562.19]
 # Panel: firmware variants/nrf52840/heltec_mesh_pocket.
 panel = "eink"
+
+# The charge and battery level light bar, drawn lit green: RGB (green, yellow, red), "Charging
+# indicator light" in https://resource.heltec.cn/download/MeshPocket/datasheet/MeshPocket_1.0.1.pdf
+[[erase]]
+bbox = [561.0, 767.5, 627.5, 775.5]
+
+[[solid]]
+name = "LedCharge"
+material = "ledwhite"
+center_mm = [-3.78, 16.61]
+size_mm = [10.1, 1.0, 0.2]
+radius_mm = 0.4
+confidence = "vendor"

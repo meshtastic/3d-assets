@@ -47,8 +47,6 @@ brass  = { color = "#c9a24a", roughness = 0.3, metallic = 1.0 }
 rubber = { color = "#1f2022", roughness = 0.8 }
 blue   = { color = "#4a90e2", roughness = 0.5 }
 port   = { color = "#111112", roughness = 0.6 }
-red    = { color = "#d42a2a", roughness = 0.3 }
-ledblue = { color = "#2a6ad4", roughness = 0.3 }
 
 # The two blade antennas as drawn, but behind the panel at the height of the box, where they
 # screw onto the SMA connectors. The drawing stops them above their hinges.
@@ -208,15 +206,15 @@ radius_mm = 5.5
 confidence = "estimated from photos"
 
 [[solid]]
-name = "PowerLED"
-material = "red"
+name = "LedPower"
+material = "ledred"
 center_mm = [-41.0, 45.0, -31.6]
 size_mm = [4.5, 4.5, 0.8]
 radius_mm = 2.25
 confidence = "estimated from photos"
 
 [[solid]]
-name = "DataLED"
+name = "LedPairing"
 material = "ledblue"
 center_mm = [-53.0, 45.0, -31.6]
 size_mm = [4.5, 4.5, 0.8]

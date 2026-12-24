@@ -176,3 +176,21 @@ material = "amber"
 center_mm = [18.2, -0.2, -0.6]
 size_mm = [2.5, 0.4, 1.5]
 confidence = "estimated from photos"
+
+# PWR (red) and BT/LoRa (blue) lights, labeled in the manual above. LINK (green) follows the
+# network, not a firmware LED, so it stays as drawn.
+[[solid]]
+name = "LedPower"
+material = "ledred"
+center_mm = [27.95, 33.01]
+size_mm = [1.8, 1.8, 0.2]
+radius_mm = 0.9
+confidence = "vendor"
+
+[[solid]]
+name = "LedPairing"
+material = "ledblue"
+center_mm = [27.95, 25.51]
+size_mm = [1.8, 1.8, 0.2]
+radius_mm = 0.9
+confidence = "vendor"

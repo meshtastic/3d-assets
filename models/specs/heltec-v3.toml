@@ -112,3 +112,22 @@ bbox = [868.04, 794.99, 1498.24, 1133.53]
 # Panel: firmware variants/esp32s3/heltec_v3 (USE_SSD1306). Pixel color isn't published. Blue on a maintainer's unit and in a seller's photos (https://www.tindie.com/products/ovvys/heltec-v3-meshtastic-device-long-range); the hex is by eye.
 panel = "oled"
 light = "#4da6ff"
+
+# LEDs: positions from the CAD above (LED1, LED2), colors from the schematic (LED1 orange on CHRG,
+# LED2 white on GPIO35): https://resource.heltec.cn/download/WiFi_LoRa_32_V3/HTIT-WB32LA(F)_V3_Schematic_Diagram.pdf
+[[erase]]
+bbox = [600.0, 1140.0, 700.0, 1245.0]
+
+[[solid]]
+name = "LedCharge"
+material = "ledorange"
+center_mm = [-17.71, 5.46]
+size_mm = [1.6, 0.82, 0.82]
+confidence = "cad"
+
+[[solid]]
+name = "LedPower"
+material = "ledwhite"
+center_mm = [-17.71, 4.06]
+size_mm = [1.6, 0.82, 0.82]
+confidence = "cad"

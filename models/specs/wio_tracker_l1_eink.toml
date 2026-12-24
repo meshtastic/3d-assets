@@ -137,3 +137,16 @@ confidence = "estimated from photos"
 bbox = [38.97, 20.39, 531.97, 264.86]
 # Panel: firmware variants/nrf52840/seeed_wio_tracker_L1_eink.
 panel = "eink"
+
+# The LED at the CHG silkscreen, red, the same board LED as in the L1 case:
+# https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/wio_tracker_l1-pro.png
+# The mesh LED by USB is under the loose panel here, and the solar LED's color is not published.
+[[erase]]
+bbox = [86.5, 400.5, 92.0, 430.5]
+
+[[solid]]
+name = "LedCharge"
+material = "ledred"
+center_mm = [-22.31, 10.5]
+size_mm = [0.6, 2.9, 0.4]
+confidence = "estimated from photos"
