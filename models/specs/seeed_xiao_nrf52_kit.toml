@@ -258,16 +258,20 @@ edge_radius_mm = 0.1
 
 # LEDs from the XIAO's CAD above ("USR", the three-color user LED, and "LED", the charge LED,
 # red): https://wiki.seeedstudio.com/XIAO_BLE/
+# Placed on the drawing, which is 3.4% longer than the CAD.
+[[erase]]
+bbox = [912.5, 785.0, 943.5, 802.0]
+
 [[solid]]
 name = "LedPower"
 material = "ledwhite"
-center_mm = [5.7, 18.17, 0.75]
+center_mm = [5.9, 18.8, 0.75]
 size_mm = [1.0, 1.0, 0.3]
 confidence = "cad"
 
 [[solid]]
 name = "LedCharge"
 material = "ledred"
-center_mm = [5.7, 20.33, 0.75]
-size_mm = [1.27, 0.64, 0.3]
+center_mm = [6.08, 21.01, 0.75]
+size_mm = [1.1, 0.6, 0.3]
 confidence = "cad"
