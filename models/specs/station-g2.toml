@@ -252,3 +252,13 @@ size_mm = [18.00, 18.00, 2.00]
 [screen]
 bbox = [411, 561, 540, 623]
 panel = "oled"
+
+# The back plate slit labeled LV: the 3.3 V power LED, red. Place from the wiki's back photo:
+# https://wiki.uniteng.com/en/meshtastic/station-g2
+# The HV (green) and PA (blue) slits beside it have no name in the LED set.
+[[solid]]
+name = "LedPower"
+material = "ledred"
+center_mm = [-25.4, 27.8, -10.25]
+size_mm = [3.4, 1.8, 0.1]
+confidence = "estimated from photos"
